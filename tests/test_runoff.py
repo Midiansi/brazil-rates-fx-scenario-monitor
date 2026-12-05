@@ -43,7 +43,7 @@ def previous():
 
 @pytest.fixture
 def report(thesis):
-    return thesis['previous_update']
+    return thesis['earlier_update']
 
 
 def test_publication_reproduces_offline(report, inputs, history, baseline, previous):
@@ -179,6 +179,7 @@ def test_missing_followup_keeps_original_page_available(thesis, inputs):
     old = copy.deepcopy(thesis)
     old.pop('current_update')
     old.pop('previous_update')
+    old.pop('earlier_update')
     page = render('en', old, inputs, date(2026, 10, 27))
     assert page['update'] == ''
     assert 'datetime="2026-10-06"' in page['hero']

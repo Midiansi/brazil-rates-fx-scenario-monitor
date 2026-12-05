@@ -25,7 +25,8 @@ from src.content import TEXT
 from src.page import GITHUB
 from src.thesis import fill, placeholders
 from src.copom import copom_values
-from src.copom_content import TEXT as NOTE_TEXT
+from src.fiscal import fiscal_values
+from src.fiscal_content import TEXT as NOTE_TEXT
 from src.runoff import runoff_values
 from src.runoff_content import TEXT as UPDATE_TEXT
 
@@ -350,9 +351,12 @@ def markdown_brief(thesis: dict[str, Any]) -> str:
 
 
 def _note_values(thesis: dict[str, Any], lang: str) -> dict[str, str]:
-    values = {**placeholders(thesis, lang), **copom_values(thesis['current_update'], lang)}
+    values = placeholders(thesis, lang)
+    if thesis.get('earlier_update'):
+        values.update(runoff_values(thesis['earlier_update'], lang))
     if thesis.get('previous_update'):
-        values.update(runoff_values(thesis['previous_update'], lang))
+        values.update(copom_values(thesis['previous_update'], lang))
+    values.update(fiscal_values(thesis['current_update'], lang))
     return values
 
 
@@ -420,7 +424,7 @@ def render_current_pdf(thesis: dict[str, Any], output: Path | str, lang: str = "
              table(n['rule_head'], conditions, [WIDTH * .27, WIDTH * .1, WIDTH * .63]),
              Spacer(1, 3), p(n['q4b']),
              *heading('q5_title'), p(n['q5_size']), p(n['q5_why']),
-             table(n['payoff_head'], n['payoff_rows'], [WIDTH * .6, WIDTH * .22, WIDTH * .18]),
+             table(n['payoff_head'], n['payoff_rows'], [WIDTH * .46, WIDTH * .14, WIDTH * .22, WIDTH * .18]),
              p(n['payoff_note'], 'small'),
              *heading('q6_title'), Paragraph(bullets, styles['body']), Paragraph(dates, styles['body']),
              *heading('q7_title'), p(n['q7_oil']),
@@ -428,8 +432,12 @@ def render_current_pdf(thesis: dict[str, Any], output: Path | str, lang: str = "
              table(n['review_head'], calls, [WIDTH * .36, WIDTH * .52, WIDTH * .12]),
              Spacer(1, 3), Paragraph(f"<b>{_pdf_text(n['lesson_label'])}.</b> {s(n['lesson'])}", styles['body'])]
     # Outlet names only: the full headlines are listed on the website and in the saved report.
-    source_links = [f'<a href="{escape(source["url"], quote=True)}" color="#1F4E79">{_pdf_text(source["label"].split(" · ")[0])}</a> '
-                    f'({_pdf_text(f.day(source["date"], lang, year=False))})' for source in report['sources']]
+    # One link per outlet, so the list stays on the second page.
+    outlets = {}
+    for source in report['sources']:
+        outlets.setdefault(source["label"].split(" · ")[0], source)
+    source_links = [f'<a href="{escape(source["url"], quote=True)}" color="#1F4E79">{_pdf_text(outlet)}</a> '
+                    f'({_pdf_text(f.day(source["date"], lang, year=False))})' for outlet, source in outlets.items()]
     story += [p(n['sources_title'], 'label'), Paragraph(' · '.join(source_links), styles['tiny']), p(n['sources_note'], 'tiny')]
 
     def decorate(canvas, doc):
@@ -469,7 +477,7 @@ def current_markdown(thesis: dict[str, Any]) -> str:
     lines += [row([condition, n['rule_status'][state], evidence]) for condition, state, evidence in n['rule_rows']]
     lines += ['', s(n['q4b']), '', f'## {n["q5_title"]}', '']
     lines += [f'- **{s(term)}:** {s(value)}' for term, value in n['plan_rows']]
-    lines += ['', s(n['q5_size']), '', s(n['q5_why']), '', f'### {s(n["payoff_title"])}', '', row(n['payoff_head']), '|---|---:|---:|']
+    lines += ['', s(n['q5_size']), '', s(n['q5_why']), '', f'### {s(n["payoff_title"])}', '', row(n['payoff_head']), '|---|---:|---:|---:|']
     lines += [row(cells) for cells in n['payoff_rows']]
     lines += ['', s(n['payoff_note']), '', f'## {n["q6_title"]}', '']
     lines += [f'- {s(item)}' for item in n['q6_items']]

@@ -60,12 +60,12 @@ def test_every_scenario_renders_in_every_language_without_network(mode, lang, no
 
 def test_rate_shock_and_maturity_update_results():
     app = AppTest.from_file("app.py").run()
-    price = 1_000_000 / (1 + .14827) ** 2  # the current note's 2-year ANBIMA zero rate
+    price = 1_000_000 / (1 + .13904) ** 2  # the current note's 2-year ANBIMA zero rate (4 December)
     assert f"{price:,.0f}" in markup(app)
     app.slider[0].set_value(-100)
     rerun(app)
     assert not app.exception
-    exact = 1_000_000 / (1 + .13827) ** 2 - price
+    exact = 1_000_000 / (1 + .12904) ** 2 - price
     assert f'{exact:,.0f}' in markup(app)
     app.select_slider[0].set_value(5.0)
     rerun(app)
