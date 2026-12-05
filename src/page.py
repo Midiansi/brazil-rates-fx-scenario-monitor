@@ -19,7 +19,9 @@ from src.lab_content import TEXT as LAB_TEXT
 from src.freshness import run_age_days, status as fresh_status
 from src.thesis import fill, placeholders, rule_status
 from src.copom import copom_values
-from src.copom_content import TEXT as NOTE_TEXT
+from src.copom_content import TEXT as COPOM_TEXT
+from src.fiscal import fiscal_values
+from src.fiscal_content import TEXT as NOTE_TEXT
 from src.runoff import runoff_values
 from src.runoff_content import TEXT as UPDATE_TEXT
 
@@ -62,14 +64,18 @@ class Page:
         self.values = placeholders(thesis, self.lang) if thesis else {}
         self.current = (thesis or {}).get("current_update") or {}
         self.previous = (thesis or {}).get("previous_update") or {}
-        self.n = NOTE_TEXT[self.lang]  # the current note
-        self.u = UPDATE_TEXT[self.lang]  # the 27 October note, now archived
-        if self.previous:
-            self.values.update(runoff_values(self.previous, self.lang))
+        self.earlier = (thesis or {}).get("earlier_update") or {}
+        self.n = NOTE_TEXT[self.lang]  # the current note (5 December)
+        self.c = COPOM_TEXT[self.lang]  # the 5 November note, now under the scorecard
+        self.u = UPDATE_TEXT[self.lang]  # the 27 October note, older still
+        if self.earlier:
+            self.values.update(runoff_values(self.earlier, self.lang))
             for key in ("monitor_label", "monitor_note"):
                 self.t[key] = self.u[key]
+        if self.previous:
+            self.values.update(copom_values(self.previous, self.lang))
         if self.current:
-            self.values.update(copom_values(self.current, self.lang))
+            self.values.update(fiscal_values(self.current, self.lang))
         self.study = (thesis or {}).get("study") or {}
         self.lab_text = LAB_TEXT[self.lang]
         self.risk_report = risk_report if isinstance(risk_report, dict) else {}
@@ -260,7 +266,8 @@ class Page:
     def score(self) -> dict[str, int]:
         """Every dated call scored so far; anything short of right or wrong counts as partly."""
 
-        verdicts = [row[2] for row in (*self.n["review_rows"], *self.u["review_rows"])] + [item["verdict"] for item in self.thesis["review"]]
+        rows = [*self.n["review_rows"], *(self.c["review_rows"] if self.previous else []), *(self.u["review_rows"] if self.earlier else [])]
+        verdicts = [row[2] for row in rows] + [item["verdict"] for item in self.thesis["review"]]
         counts = {"confirmed": verdicts.count("confirmed"), "missed": verdicts.count("missed")}
         counts["partly"] = len(verdicts) - counts["confirmed"] - counts["missed"]
         return {**counts, "n": len(verdicts)}
@@ -337,7 +344,7 @@ class Page:
         ticks = [(0.0, labels["now"]), (years("2027-06-30"), labels["mid"]), (years("2027-12-31"), labels["end27"]), (years("2028-12-31"), labels["end28"])]
         fmt = lambda v: f.num(v, 0 if float(v).is_integer() else 1, self.lang)
         title, desc = self.raw(n["chart_title"]), self.raw(n["chart_desc"])
-        args = (line(priced["forwards"]), line(priced["forwards_first_round"]), focus, selic, ticks, (years("2027-12-31"), labels["gap"]), labels, fmt, title, desc)
+        args = (line(priced["forwards"]), line(priced["forwards_compare"]), focus, selic, ticks, (years("2027-12-31"), labels["gap"]), labels, fmt, title, desc)
         legend = self.legend([("market", labels["market"]), ("before", labels["first"]), ("economists", labels["focus"]), ("prev", labels["selic"])])
         figure = self.fig(pricing_svg(*args), pricing_svg(*args, compact=True), title, desc, legend)
         return figure.replace('class="bm sec-body"', 'class="bm hero-figure"', 1)
@@ -351,7 +358,7 @@ class Page:
         rows = lambda table: [[self.s(cell) for cell in row] for row in table]
         terms = "".join(f"<div><dt>{self.s(term)}</dt><dd>{self.s(text)}</dd></div>" for term, text in n["glossary"])
         points = "".join(f"<div><h4>{self.s(title)}</h4><p>{self.s(body)}</p></div>" for title, body in n["q3_points"])
-        marks = {"met": ("confirmed", "✓"), "not_yet": ("missed", "✗")}
+        marks = {"met": ("confirmed", "✓"), "not_yet": ("missed", "✗"), "not_met": ("missed", "✗")}
         conditions = [[self.s(condition), f'<span class="verdict {marks[status][0]}"><span class="i" aria-hidden="true">{marks[status][1]}</span>{e(n["rule_status"][status])}</span>', self.s(evidence)]
                       for condition, status, evidence in n["rule_rows"]]
         plan = "".join(f"<div><dt>{self.s(term)}</dt><dd>{self.s(value)}</dd></div>" for term, value in n["plan_rows"])
@@ -384,8 +391,8 @@ class Page:
         return f'<div class="bm" lang="{self.t["html_lang"]}">{body}</div>' + self.scorecard()
 
     def scorecard(self) -> str:
-        n, u = self.n, self.u
-        calls = [*n["review_rows"], *(u["review_rows"] if self.previous else [])]
+        n, c, u = self.n, self.c, self.u
+        calls = [*n["review_rows"], *(c["review_rows"] if self.previous else []), *(u["review_rows"] if self.earlier else [])]
         icons = {**VERDICT_ICONS}
         rows = "".join(
             f'<tr><td>{self.s(said)}</td><td>{self.s(happened)}</td>'
@@ -404,15 +411,36 @@ class Page:
                   f'<p class="muted small note">{e(n["review_earlier"])}</p>'
                   f'<details><summary>{e(n["sources_title"])}</summary><div class="inner">'
                   f'<p>{self.s(n["sources_note"])}</p><ul class="sources">{sources}</ul></div></details>'
-                  f'{self.previous_note()}</div>')
+                  f'{self.previous_note()}{self.earlier_note()}</div>')
         return self.wrap("scorecard", inner) + f'<div class="bm" lang="{self.t["html_lang"]}">{self.tape()}</div>'
 
     def previous_note(self) -> str:
-        """The 27 October note, unchanged and dated."""
+        """The 5 November note: its call, its rule and its plan, as published."""
 
         if not self.previous:
             return ""
-        u, report = self.u, self.previous
+        c = self.c
+        rows = lambda table: [[self.s(cell) for cell in row] for row in table]
+        marks = {"met": ("confirmed", "✓"), "not_yet": ("missed", "✗")}
+        conditions = [[self.s(condition), f'<span class="verdict {marks[status][0]}"><span class="i" aria-hidden="true">{marks[status][1]}</span>{e(c["rule_status"][status])}</span>', self.s(evidence)]
+                      for condition, status, evidence in c["rule_rows"]]
+        plan = "".join(f"<div><dt>{self.s(term)}</dt><dd>{self.s(value)}</dd></div>" for term, value in c["plan_rows"])
+        inner = f'<p class="research-date">{self.s(c["dated"])}</p><p><strong>{self.s(c["title"])}</strong> {self.s(c["headline"])}</p><p>{self.s(c["summary"])}</p>'
+        inner += self.sub(self.s(c["q1_title"]), self.s(c["q1"]))
+        inner += self.table([self.raw(h) for h in c["moves_head"]], rows(c["moves_rows"]), "moves", self.raw(c["q1_title"]))
+        inner += self.sub(self.s(c["q2_title"]), self.s(c["q2"])) + f'<p>{self.s(c["q2b"])}</p>'
+        inner += self.sub(self.s(c["q4_title"]), self.s(c["q4"]))
+        inner += self.table([self.raw(h) for h in c["rule_head"]], conditions, "conditions", self.raw(c["q4_title"]), numeric_from=99)
+        inner += self.sub(self.s(c["q5_title"])) + f'<dl class="plan">{plan}</dl>'
+        inner += f'<div class="lesson"><span class="label">{e(c["lesson_label"])}</span><p>{self.s(c["lesson"])}</p></div>'
+        return f'<details class="previous-note"><summary>{e(self.n["previous_title"])}</summary><div class="inner">{inner}</div></details>'
+
+    def earlier_note(self) -> str:
+        """The 27 October note, unchanged and dated."""
+
+        if not self.earlier:
+            return ""
+        u, report = self.u, self.earlier
         rows = lambda table: [[self.s(cell) for cell in row] for row in table]
         inner = f'<p class="research-date">{self.s(u["dated"])}</p><p><strong>{self.s(u["title"])}</strong> {self.s(u["headline"])}</p><p>{self.s(u["intro"])}</p>'
         inner += self.sub(self.s(u["moves_title"])) + self.table([self.raw(h) for h in u["moves_head"]], rows(u["moves_rows"]), "moves", self.raw(u["moves_title"]))
@@ -423,7 +451,7 @@ class Page:
         inner += f'<p class="muted small note">{self.s(u["calendar"])}</p>'
         inner += self.sub(self.s(u["risk_title"]), self.s(u["risk"]))
         inner += f'<div class="lesson"><span class="label">{e(u["lesson_label"])}</span><p>{self.s(u["lesson"])}</p></div>'
-        return f'<details class="previous-note"><summary>{e(self.n["previous_title"])}</summary><div class="inner">{inner}</div></details>'
+        return f'<details class="previous-note earlier-note"><summary>{e(self.n["earlier_note_title"])}</summary><div class="inner">{inner}</div></details>'
 
     def archive(self) -> str:
         """The closed 6 October idea: dated, complete, and out of the way."""
@@ -944,7 +972,7 @@ class Page:
             f'<div class="sec-body about"><div><p>{e(t["about"])}</p><p>{e(t["about_build"])}</p><p>{e(LAB_TEXT[self.lang]["about_lab"])}</p></div>'
             f'<div class="links"><a href="{GITHUB}" target="_blank" rel="noopener">{e(t["links"]["code"])}</a>'
             f'<a href="{LINKEDIN}" target="_blank" rel="noopener">{e(t["links"]["linkedin"])}</a></div></div>'
-            f'<p class="footer">{self.s(t["footer"], **({"as_of": self.values["c_date"]} if self.current else {}))}</p></section></div>'
+            f'<p class="footer">{self.s(t["footer"], **({"as_of": self.values["d_date"]} if self.current else {}))}</p></section></div>'
         )
 
 

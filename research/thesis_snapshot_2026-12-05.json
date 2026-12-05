@@ -1,0 +1,1497 @@
+{
+  "commodities": {
+    "brent": {
+      "benchmark": "Brent crude, spot (EIA)",
+      "frequency": "Daily",
+      "label": "Oil",
+      "latest": 98.28,
+      "latest_date": "2026-12-01",
+      "previous": 99.13,
+      "previous_date": "2026-11-30",
+      "series_id": "DCOILBRENTEU",
+      "source": "U.S. Energy Information Administration via FRED",
+      "source_url": "https://fred.stlouisfed.org/series/DCOILBRENTEU",
+      "unit": "USD per barrel"
+    },
+    "iron_ore": {
+      "benchmark": "IMF global iron-ore price",
+      "frequency": "Monthly",
+      "label": "Iron ore",
+      "latest": 94.3136363636,
+      "latest_date": "2026-10-01",
+      "previous": 100.4409090909091,
+      "previous_date": "2026-09-01",
+      "series_id": "PIORECRUSDM",
+      "source": "International Monetary Fund via FRED",
+      "source_url": "https://fred.stlouisfed.org/series/PIORECRUSDM",
+      "unit": "USD per metric ton"
+    },
+    "soybeans": {
+      "benchmark": "IMF global soybean price",
+      "frequency": "Monthly",
+      "label": "Soybeans",
+      "latest": 458.8316234249,
+      "latest_date": "2026-10-01",
+      "previous": 481.7223363582059,
+      "previous_date": "2026-09-01",
+      "series_id": "PSOYBUSDM",
+      "source": "International Monetary Fund via FRED",
+      "source_url": "https://fred.stlouisfed.org/series/PSOYBUSDM",
+      "unit": "USD per metric ton"
+    },
+    "sugar": {
+      "benchmark": "IMF Sugar No. 11 world price",
+      "frequency": "Monthly",
+      "label": "Sugar",
+      "latest": 20.2186363636,
+      "latest_date": "2026-10-01",
+      "previous": 17.9231818182,
+      "previous_date": "2026-09-01",
+      "series_id": "PSUGAISAUSDM",
+      "source": "International Monetary Fund via FRED",
+      "source_url": "https://fred.stlouisfed.org/series/PSUGAISAUSDM",
+      "unit": "US cents per pound"
+    }
+  },
+  "history": {
+    "brent": [
+      [
+        "2026-10-07",
+        126.0
+      ],
+      [
+        "2026-10-08",
+        130.18
+      ],
+      [
+        "2026-10-09",
+        130.03
+      ],
+      [
+        "2026-10-12",
+        129.95
+      ],
+      [
+        "2026-10-13",
+        125.78
+      ],
+      [
+        "2026-10-14",
+        126.55
+      ],
+      [
+        "2026-10-15",
+        126.35
+      ],
+      [
+        "2026-10-16",
+        119.33
+      ],
+      [
+        "2026-10-19",
+        118.82
+      ],
+      [
+        "2026-10-20",
+        115.22
+      ],
+      [
+        "2026-10-21",
+        117.37
+      ],
+      [
+        "2026-10-22",
+        125.39
+      ],
+      [
+        "2026-10-23",
+        128.3
+      ],
+      [
+        "2026-10-26",
+        128.12
+      ],
+      [
+        "2026-10-27",
+        123.1
+      ],
+      [
+        "2026-10-28",
+        119.2
+      ],
+      [
+        "2026-10-29",
+        115.28
+      ],
+      [
+        "2026-10-30",
+        120.15
+      ],
+      [
+        "2026-11-02",
+        107.39
+      ],
+      [
+        "2026-11-03",
+        107.03
+      ],
+      [
+        "2026-11-04",
+        91.84
+      ],
+      [
+        "2026-11-05",
+        97.96
+      ],
+      [
+        "2026-11-06",
+        97.83
+      ],
+      [
+        "2026-11-09",
+        91.03
+      ],
+      [
+        "2026-11-10",
+        90.16
+      ],
+      [
+        "2026-11-11",
+        92.14
+      ],
+      [
+        "2026-11-12",
+        95.42
+      ],
+      [
+        "2026-11-13",
+        95.17
+      ],
+      [
+        "2026-11-16",
+        92.9
+      ],
+      [
+        "2026-11-17",
+        92.94
+      ],
+      [
+        "2026-11-18",
+        92.88
+      ],
+      [
+        "2026-11-19",
+        95.17
+      ],
+      [
+        "2026-11-20",
+        92.76
+      ],
+      [
+        "2026-11-23",
+        91.2
+      ],
+      [
+        "2026-11-24",
+        91.8
+      ],
+      [
+        "2026-11-25",
+        96.11
+      ],
+      [
+        "2026-11-26",
+        98.14
+      ],
+      [
+        "2026-11-27",
+        99.91
+      ],
+      [
+        "2026-11-30",
+        99.13
+      ],
+      [
+        "2026-12-01",
+        98.28
+      ]
+    ],
+    "ptax": [
+      [
+        "2026-07-28",
+        5.1174
+      ],
+      [
+        "2026-07-29",
+        5.1214
+      ],
+      [
+        "2026-07-30",
+        5.0736
+      ],
+      [
+        "2026-07-31",
+        5.077
+      ],
+      [
+        "2026-08-03",
+        5.072
+      ],
+      [
+        "2026-08-04",
+        5.105
+      ],
+      [
+        "2026-08-05",
+        5.1151
+      ],
+      [
+        "2026-08-06",
+        5.1014
+      ],
+      [
+        "2026-08-07",
+        5.0905
+      ],
+      [
+        "2026-08-10",
+        5.096
+      ],
+      [
+        "2026-08-11",
+        5.1282
+      ],
+      [
+        "2026-08-12",
+        5.16355
+      ],
+      [
+        "2026-08-13",
+        5.1856
+      ],
+      [
+        "2026-08-14",
+        5.2233
+      ],
+      [
+        "2026-08-17",
+        5.2011
+      ],
+      [
+        "2026-08-18",
+        5.204
+      ],
+      [
+        "2026-08-19",
+        5.1711
+      ],
+      [
+        "2026-08-20",
+        5.1859
+      ],
+      [
+        "2026-08-21",
+        5.1622
+      ],
+      [
+        "2026-08-24",
+        5.1509
+      ],
+      [
+        "2026-08-25",
+        5.1487
+      ],
+      [
+        "2026-08-26",
+        5.1601
+      ],
+      [
+        "2026-08-27",
+        5.16395
+      ],
+      [
+        "2026-08-28",
+        5.2002
+      ],
+      [
+        "2026-08-31",
+        5.1813
+      ],
+      [
+        "2026-09-01",
+        5.1567
+      ],
+      [
+        "2026-09-02",
+        5.127
+      ],
+      [
+        "2026-09-03",
+        5.0959
+      ],
+      [
+        "2026-09-04",
+        5.125
+      ],
+      [
+        "2026-09-08",
+        5.0853
+      ],
+      [
+        "2026-09-09",
+        5.0976
+      ],
+      [
+        "2026-09-10",
+        5.1146
+      ],
+      [
+        "2026-09-11",
+        5.0915
+      ],
+      [
+        "2026-09-14",
+        5.1693
+      ],
+      [
+        "2026-09-15",
+        5.1487
+      ],
+      [
+        "2026-09-16",
+        5.15235
+      ],
+      [
+        "2026-09-17",
+        5.1518
+      ],
+      [
+        "2026-09-18",
+        5.1572
+      ],
+      [
+        "2026-09-21",
+        5.1114
+      ],
+      [
+        "2026-09-22",
+        5.1158
+      ],
+      [
+        "2026-09-23",
+        5.1411
+      ],
+      [
+        "2026-09-24",
+        5.1792
+      ],
+      [
+        "2026-09-25",
+        5.1988
+      ],
+      [
+        "2026-09-28",
+        5.2129
+      ],
+      [
+        "2026-09-29",
+        5.2201
+      ],
+      [
+        "2026-09-30",
+        5.1806
+      ],
+      [
+        "2026-10-01",
+        5.2076
+      ],
+      [
+        "2026-10-02",
+        5.2235
+      ],
+      [
+        "2026-10-05",
+        4.9856
+      ],
+      [
+        "2026-10-06",
+        4.9695
+      ],
+      [
+        "2026-10-07",
+        4.9932
+      ],
+      [
+        "2026-10-08",
+        5.0116
+      ],
+      [
+        "2026-10-09",
+        4.9889
+      ],
+      [
+        "2026-10-13",
+        5.0093
+      ],
+      [
+        "2026-10-14",
+        5.0438
+      ],
+      [
+        "2026-10-15",
+        5.0518
+      ],
+      [
+        "2026-10-16",
+        5.0823
+      ],
+      [
+        "2026-10-19",
+        5.0561
+      ],
+      [
+        "2026-10-20",
+        5.0137
+      ],
+      [
+        "2026-10-21",
+        5.02735
+      ],
+      [
+        "2026-10-22",
+        5.038
+      ],
+      [
+        "2026-10-23",
+        5.0374
+      ],
+      [
+        "2026-10-26",
+        5.50025
+      ],
+      [
+        "2026-10-27",
+        5.3343
+      ],
+      [
+        "2026-10-28",
+        5.3417
+      ],
+      [
+        "2026-10-29",
+        5.3741
+      ],
+      [
+        "2026-10-30",
+        5.4209
+      ],
+      [
+        "2026-11-03",
+        5.4932
+      ],
+      [
+        "2026-11-04",
+        5.4775
+      ],
+      [
+        "2026-11-05",
+        5.4618
+      ],
+      [
+        "2026-11-06",
+        5.501
+      ],
+      [
+        "2026-11-09",
+        5.5143
+      ],
+      [
+        "2026-11-10",
+        5.5837
+      ],
+      [
+        "2026-11-11",
+        5.5603
+      ],
+      [
+        "2026-11-12",
+        5.614
+      ],
+      [
+        "2026-11-13",
+        5.6515
+      ],
+      [
+        "2026-11-16",
+        5.7321
+      ],
+      [
+        "2026-11-17",
+        5.7848
+      ],
+      [
+        "2026-11-18",
+        5.8099
+      ],
+      [
+        "2026-11-19",
+        5.8886
+      ],
+      [
+        "2026-11-23",
+        5.9705
+      ],
+      [
+        "2026-11-24",
+        5.857
+      ],
+      [
+        "2026-11-25",
+        5.8822
+      ],
+      [
+        "2026-11-26",
+        5.7443
+      ],
+      [
+        "2026-11-27",
+        5.5427
+      ],
+      [
+        "2026-11-30",
+        5.5498
+      ],
+      [
+        "2026-12-01",
+        5.5683
+      ],
+      [
+        "2026-12-02",
+        5.5909
+      ],
+      [
+        "2026-12-03",
+        5.6062
+      ],
+      [
+        "2026-12-04",
+        5.6931
+      ]
+    ],
+    "us_2y": [
+      [
+        "2026-10-06",
+        4.79
+      ],
+      [
+        "2026-10-07",
+        4.77
+      ],
+      [
+        "2026-10-08",
+        4.75
+      ],
+      [
+        "2026-10-09",
+        4.8
+      ],
+      [
+        "2026-10-13",
+        4.79
+      ],
+      [
+        "2026-10-14",
+        4.82
+      ],
+      [
+        "2026-10-15",
+        4.77
+      ],
+      [
+        "2026-10-16",
+        4.74
+      ],
+      [
+        "2026-10-19",
+        4.77
+      ],
+      [
+        "2026-10-20",
+        4.79
+      ],
+      [
+        "2026-10-21",
+        4.81
+      ],
+      [
+        "2026-10-22",
+        4.65
+      ],
+      [
+        "2026-10-23",
+        4.69
+      ],
+      [
+        "2026-10-26",
+        4.68
+      ],
+      [
+        "2026-10-27",
+        4.7
+      ],
+      [
+        "2026-10-28",
+        4.67
+      ],
+      [
+        "2026-10-29",
+        4.61
+      ],
+      [
+        "2026-10-30",
+        4.56
+      ],
+      [
+        "2026-11-02",
+        4.59
+      ],
+      [
+        "2026-11-03",
+        4.61
+      ],
+      [
+        "2026-11-04",
+        4.58
+      ],
+      [
+        "2026-11-05",
+        4.46
+      ],
+      [
+        "2026-11-06",
+        4.51
+      ],
+      [
+        "2026-11-09",
+        4.56
+      ],
+      [
+        "2026-11-10",
+        4.73
+      ],
+      [
+        "2026-11-12",
+        4.86
+      ],
+      [
+        "2026-11-13",
+        4.88
+      ],
+      [
+        "2026-11-16",
+        4.83
+      ],
+      [
+        "2026-11-17",
+        4.8
+      ],
+      [
+        "2026-11-18",
+        4.8
+      ],
+      [
+        "2026-11-19",
+        4.76
+      ],
+      [
+        "2026-11-20",
+        4.63
+      ],
+      [
+        "2026-11-23",
+        4.63
+      ],
+      [
+        "2026-11-24",
+        4.63
+      ],
+      [
+        "2026-11-25",
+        4.61
+      ],
+      [
+        "2026-11-27",
+        4.69
+      ],
+      [
+        "2026-11-30",
+        4.74
+      ],
+      [
+        "2026-12-01",
+        4.84
+      ],
+      [
+        "2026-12-02",
+        4.86
+      ],
+      [
+        "2026-12-03",
+        4.86
+      ]
+    ]
+  },
+  "note": "Written by scripts/refresh_market_data.py from official feeds. A failed source keeps its last good value; see refresh.sources.",
+  "refresh": {
+    "attempted_at": "2026-12-05T03:39:55Z",
+    "sources": {
+      "brent": {
+        "error": "",
+        "last_success": "2026-12-05T03:39:55Z",
+        "source": "FRED DCOILBRENTEU",
+        "status": "ok"
+      },
+      "fed_range": {
+        "error": "",
+        "last_success": "2026-12-05T03:39:55Z",
+        "source": "New York Fed (EFFR feed)",
+        "status": "ok"
+      },
+      "focus_fx": {
+        "error": "",
+        "last_success": "2026-12-05T03:39:55Z",
+        "source": "BCB Focus",
+        "status": "ok"
+      },
+      "focus_ipca": {
+        "error": "",
+        "last_success": "2026-12-05T03:39:55Z",
+        "source": "BCB Focus",
+        "status": "ok"
+      },
+      "focus_selic": {
+        "error": "",
+        "last_success": "2026-12-05T03:39:55Z",
+        "source": "BCB Focus",
+        "status": "ok"
+      },
+      "iron_ore": {
+        "error": "",
+        "last_success": "2026-12-05T03:39:55Z",
+        "source": "FRED PIORECRUSDM",
+        "status": "ok"
+      },
+      "ptax": {
+        "error": "",
+        "last_success": "2026-12-05T03:39:55Z",
+        "source": "BCB PTAX",
+        "status": "ok"
+      },
+      "selic_target": {
+        "error": "",
+        "last_success": "2026-12-05T03:39:55Z",
+        "source": "BCB SGS 432",
+        "status": "ok"
+      },
+      "soybeans": {
+        "error": "",
+        "last_success": "2026-12-05T03:39:55Z",
+        "source": "FRED PSOYBUSDM",
+        "status": "ok"
+      },
+      "sugar": {
+        "error": "",
+        "last_success": "2026-12-05T03:39:55Z",
+        "source": "FRED PSUGAISAUSDM",
+        "status": "ok"
+      },
+      "us_yields": {
+        "error": "",
+        "last_success": "2026-12-05T03:39:55Z",
+        "source": "U.S. Treasury par yield curve",
+        "status": "ok"
+      }
+    },
+    "sources_ok": 11,
+    "sources_total": 11
+  },
+  "schema_version": 2,
+  "series": {
+    "brazil_us_policy_differential": {
+      "additional_source_url": "https://www.newyorkfed.org/markets/reference-rates/effr",
+      "frequency": "daily",
+      "label": "Selic target minus federal-funds target-range midpoint",
+      "latest_observation_date": "2026-12-03",
+      "source": "Derived: BCB SGS 432 and New York Fed (EFFR feed)",
+      "source_url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.432/dados?formato=json&dataInicial=17/09/2026&dataFinal=05/12/2026",
+      "unit": "percentage points",
+      "value": 9.875
+    },
+    "fed_target_range": {
+      "effective_since": "2026-09-17",
+      "frequency": "daily",
+      "label": "Federal-funds target range",
+      "latest_observation_date": "2026-12-03",
+      "lower": 3.75,
+      "midpoint": 3.875,
+      "source": "New York Fed (EFFR feed)",
+      "source_url": "https://www.newyorkfed.org/markets/reference-rates/effr",
+      "unit": "% p.a.",
+      "upper": 4.0
+    },
+    "focus_fx": {
+      "frequency": "weekly",
+      "label": "Focus year-end USD/BRL median",
+      "latest_observation_date": "2026-11-27",
+      "selected_1_month_change_pp": 0.5409999999999995,
+      "selected_reference_year": 2026,
+      "selected_value": 5.6,
+      "source": "BCB Focus survey",
+      "source_url": "https://olinda.bcb.gov.br/olinda/servico/Expectativas/versao/v1/odata/",
+      "unit": "BRL per USD",
+      "values_by_reference_year": {
+        "2026": 5.6,
+        "2027": 5.5,
+        "2028": 5.512,
+        "2029": 5.55
+      }
+    },
+    "focus_ipca": {
+      "frequency": "weekly",
+      "label": "Focus annual IPCA median",
+      "latest_observation_date": "2026-11-27",
+      "selected_1_month_change_pp": -0.021399999999999864,
+      "selected_reference_year": 2026,
+      "selected_value": 5.1715,
+      "source": "BCB Focus survey",
+      "source_url": "https://olinda.bcb.gov.br/olinda/servico/Expectativas/versao/v1/odata/",
+      "unit": "% annual change",
+      "values_by_reference_year": {
+        "2026": 5.1715,
+        "2027": 5.1885,
+        "2028": 4.0,
+        "2029": 4.0
+      }
+    },
+    "focus_selic": {
+      "frequency": "weekly",
+      "label": "Focus year-end Selic median",
+      "latest_observation_date": "2026-11-27",
+      "selected_1_month_change_pp": 0.5,
+      "selected_reference_year": 2026,
+      "selected_value": 13.75,
+      "source": "BCB Focus survey",
+      "source_url": "https://olinda.bcb.gov.br/olinda/servico/Expectativas/versao/v1/odata/",
+      "unit": "% p.a.",
+      "values_by_reference_year": {
+        "2026": 13.75,
+        "2027": 13.0,
+        "2028": 11.25,
+        "2029": 10.75
+      }
+    },
+    "ptax_usd_brl_midpoint": {
+      "buying_rate": 5.6928,
+      "five_business_day_change_percent": 2.713478990383744,
+      "frequency": "daily",
+      "label": "USD/BRL PTAX midpoint",
+      "latest_observation_date": "2026-12-04",
+      "latest_observation_timestamp": "2026-12-04T13:09:23.814060",
+      "one_month_change_percent": 3.9361022364217124,
+      "selling_rate": 5.6934,
+      "source": "BCB PTAX",
+      "source_url": "https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/",
+      "twenty_observation_range": {
+        "end_date": "2026-12-04",
+        "high": 5.9704999999999995,
+        "low": 5.5009999999999994,
+        "midpoint": 5.7357499999999995,
+        "start_date": "2026-11-06",
+        "width": 0.46950000000000003
+      },
+      "unit": "BRL per USD",
+      "value": 5.693099999999999
+    },
+    "selic_target": {
+      "effective_since": "2026-09-17",
+      "frequency": "daily",
+      "label": "BCB Selic target",
+      "latest_observation_date": "2026-12-05",
+      "source": "BCB SGS 432",
+      "source_url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.432/dados?formato=json&dataInicial=17/09/2026&dataFinal=05/12/2026",
+      "unit": "% p.a.",
+      "value": 13.75
+    },
+    "us_10_year_treasury": {
+      "five_business_day_change_pp": 0.23000000000000043,
+      "frequency": "daily",
+      "label": "U.S. 10-year Treasury yield",
+      "latest_observation_date": "2026-12-03",
+      "one_month_change_pp": 0.1299999999999999,
+      "source": "U.S. Treasury par yield curve",
+      "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
+      "unit": "% p.a.",
+      "value": 5.08
+    },
+    "us_2_year_treasury": {
+      "five_business_day_change_pp": 0.25,
+      "frequency": "daily",
+      "label": "U.S. 2-year Treasury yield",
+      "latest_observation_date": "2026-12-03",
+      "one_month_change_pp": 0.25,
+      "source": "U.S. Treasury par yield curve",
+      "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
+      "unit": "% p.a.",
+      "value": 4.86
+    },
+    "us_2s10s": {
+      "frequency": "daily",
+      "label": "U.S. 2s10s slope (10-year minus 2-year)",
+      "latest_observation_date": "2026-12-03",
+      "source": "U.S. Treasury par yield curve",
+      "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
+      "unit": "percentage points",
+      "value": 0.21999999999999975
+    }
+  },
+  "updated_at": "2026-12-05T03:39:55Z",
+  "frozen_at": "2026-12-05",
+  "frozen_from_commit": "197bd9f",
+  "publication_date": "2026-12-05",
+  "market_cutoff": "2026-12-04",
+  "anbima_ettj": {
+    "url": "https://www.anbima.com.br/informacoes/est-termo/CZ.asp",
+    "download": "POST https://www.anbima.com.br/informacoes/est-termo/CZ-down.asp Idioma=PT Dt_Ref=DD/MM/YYYY saida=csv; parsed with scripts/collect_study_inputs.py:parse_ettj",
+    "note": "ANBIMA served 27 November to 4 December when this note was built; 24 to 26 November were no longer available.",
+    "curves": {
+      "2026-11-27": {
+        "fixed_rate": {
+          "21": 13.7581,
+          "42": 13.7195,
+          "63": 13.687,
+          "126": 13.6209,
+          "252": 13.5898,
+          "504": 13.7223,
+          "756": 13.9171,
+          "1008": 14.0872,
+          "1260": 14.2133,
+          "2520": 14.3702
+        },
+        "implied_inflation": {
+          "126": 9.4099,
+          "252": 7.3774,
+          "378": 6.4971,
+          "504": 6.1449,
+          "630": 6.0358,
+          "756": 6.0352,
+          "882": 6.0802,
+          "1008": 6.1403,
+          "1134": 6.2019,
+          "1260": 6.2589,
+          "1386": 6.3092,
+          "1512": 6.3522,
+          "1638": 6.388,
+          "1764": 6.4174,
+          "1890": 6.4411,
+          "2016": 6.4596,
+          "2142": 6.4737,
+          "2268": 6.4839,
+          "2394": 6.4908,
+          "2520": 6.4949
+        },
+        "real_rate": {
+          "126": 3.8488,
+          "252": 5.7855,
+          "378": 6.7048,
+          "504": 7.1387,
+          "630": 7.341,
+          "756": 7.4332,
+          "882": 7.4727,
+          "1008": 7.4871,
+          "1134": 7.4894,
+          "1260": 7.4858,
+          "1386": 7.4792,
+          "1512": 7.471,
+          "1638": 7.4621,
+          "1764": 7.4527,
+          "1890": 7.443,
+          "2016": 7.4333,
+          "2142": 7.4236,
+          "2268": 7.4139,
+          "2394": 7.4044,
+          "2520": 7.395
+        }
+      },
+      "2026-11-30": {
+        "fixed_rate": {
+          "21": 13.7529,
+          "42": 13.6994,
+          "63": 13.6535,
+          "126": 13.555,
+          "252": 13.4866,
+          "504": 13.6071,
+          "756": 13.8216,
+          "1008": 14.0155,
+          "1260": 14.1596,
+          "2520": 14.3014
+        },
+        "implied_inflation": {
+          "126": 9.1822,
+          "252": 7.1638,
+          "378": 6.3148,
+          "504": 5.9903,
+          "630": 5.9031,
+          "756": 5.9208,
+          "882": 5.9815,
+          "1008": 6.0558,
+          "1134": 6.1302,
+          "1260": 6.1988,
+          "1386": 6.2589,
+          "1512": 6.3099,
+          "1638": 6.3523,
+          "1764": 6.3862,
+          "1890": 6.4127,
+          "2016": 6.4326,
+          "2142": 6.4464,
+          "2268": 6.455,
+          "2394": 6.459,
+          "2520": 6.459
+        },
+        "real_rate": {
+          "126": 4.005,
+          "252": 5.9001,
+          "378": 6.7786,
+          "504": 7.1863,
+          "630": 7.3744,
+          "756": 7.4591,
+          "882": 7.4942,
+          "1008": 7.5051,
+          "1134": 7.5038,
+          "1260": 7.4961,
+          "1386": 7.4851,
+          "1512": 7.4724,
+          "1638": 7.4587,
+          "1764": 7.4448,
+          "1890": 7.4308,
+          "2016": 7.417,
+          "2142": 7.4037,
+          "2268": 7.3907,
+          "2394": 7.3783,
+          "2520": 7.3665
+        }
+      },
+      "2026-12-01": {
+        "fixed_rate": {
+          "21": 13.743,
+          "42": 13.7009,
+          "63": 13.6653,
+          "126": 13.5912,
+          "252": 13.5518,
+          "504": 13.6919,
+          "756": 13.9106,
+          "1008": 14.1069,
+          "1260": 14.2547,
+          "2520": 14.428
+        },
+        "implied_inflation": {
+          "126": 9.2337,
+          "252": 7.2521,
+          "378": 6.4004,
+          "504": 6.0653,
+          "630": 5.9697,
+          "756": 5.9834,
+          "882": 6.0439,
+          "1008": 6.1212,
+          "1134": 6.2008,
+          "1260": 6.2758,
+          "1386": 6.3431,
+          "1512": 6.4019,
+          "1638": 6.4519,
+          "1764": 6.4934,
+          "1890": 6.5272,
+          "2016": 6.5539,
+          "2142": 6.5744,
+          "2268": 6.5894,
+          "2394": 6.5994,
+          "2520": 6.6052
+        },
+        "real_rate": {
+          "126": 3.9891,
+          "252": 5.8737,
+          "378": 6.7667,
+          "504": 7.1904,
+          "630": 7.3895,
+          "756": 7.4796,
+          "882": 7.5159,
+          "1008": 7.525,
+          "1134": 7.52,
+          "1260": 7.5077,
+          "1386": 7.4916,
+          "1512": 7.4737,
+          "1638": 7.455,
+          "1764": 7.4364,
+          "1890": 7.4181,
+          "2016": 7.4005,
+          "2142": 7.3836,
+          "2268": 7.3676,
+          "2394": 7.3524,
+          "2520": 7.3381
+        }
+      },
+      "2026-12-02": {
+        "fixed_rate": {
+          "21": 13.6999,
+          "42": 13.6614,
+          "63": 13.6287,
+          "126": 13.5611,
+          "252": 13.5265,
+          "504": 13.6605,
+          "756": 13.8671,
+          "1008": 14.0511,
+          "1260": 14.1869,
+          "2520": 14.2976
+        },
+        "implied_inflation": {
+          "126": 9.1447,
+          "252": 7.2056,
+          "378": 6.376,
+          "504": 6.053,
+          "630": 5.9638,
+          "756": 5.9804,
+          "882": 6.0418,
+          "1008": 6.1185,
+          "1134": 6.1963,
+          "1260": 6.2688,
+          "1386": 6.3329,
+          "1512": 6.3879,
+          "1638": 6.4337,
+          "1764": 6.4709,
+          "1890": 6.5,
+          "2016": 6.5218,
+          "2142": 6.5371,
+          "2268": 6.5467,
+          "2394": 6.5513,
+          "2520": 6.5514
+        },
+        "real_rate": {
+          "126": 4.0463,
+          "252": 5.896,
+          "378": 6.7659,
+          "504": 7.1732,
+          "630": 7.3604,
+          "756": 7.4416,
+          "882": 7.4712,
+          "1008": 7.4752,
+          "1134": 7.4663,
+          "1260": 7.451,
+          "1386": 7.4326,
+          "1512": 7.4128,
+          "1638": 7.3927,
+          "1764": 7.3728,
+          "1890": 7.3534,
+          "2016": 7.3349,
+          "2142": 7.3172,
+          "2268": 7.3005,
+          "2394": 7.2847,
+          "2520": 7.2699
+        }
+      },
+      "2026-12-03": {
+        "fixed_rate": {
+          "21": 13.6991,
+          "42": 13.666,
+          "63": 13.6393,
+          "126": 13.5914,
+          "252": 13.5991,
+          "504": 13.8052,
+          "756": 14.0582,
+          "1008": 14.2688,
+          "1260": 14.4194,
+          "2520": 14.5501
+        },
+        "implied_inflation": {
+          "126": 9.2624,
+          "252": 7.3207,
+          "378": 6.5069,
+          "504": 6.2035,
+          "630": 6.1315,
+          "756": 6.1605,
+          "882": 6.2298,
+          "1008": 6.3103,
+          "1134": 6.3889,
+          "1260": 6.46,
+          "1386": 6.5216,
+          "1512": 6.5733,
+          "1638": 6.6154,
+          "1764": 6.6488,
+          "1890": 6.6744,
+          "2016": 6.6929,
+          "2142": 6.7053,
+          "2268": 6.7123,
+          "2394": 6.7146,
+          "2520": 6.7128
+        },
+        "real_rate": {
+          "126": 3.962,
+          "252": 5.8501,
+          "378": 6.7397,
+          "504": 7.1576,
+          "630": 7.3518,
+          "756": 7.4393,
+          "882": 7.4753,
+          "1008": 7.4861,
+          "1134": 7.4844,
+          "1260": 7.4764,
+          "1386": 7.465,
+          "1512": 7.4519,
+          "1638": 7.4381,
+          "1764": 7.4239,
+          "1890": 7.4097,
+          "2016": 7.3958,
+          "2142": 7.3822,
+          "2268": 7.369,
+          "2394": 7.3563,
+          "2520": 7.3442
+        }
+      },
+      "2026-12-04": {
+        "fixed_rate": {
+          "21": 13.7195,
+          "42": 13.6924,
+          "63": 13.6712,
+          "126": 13.6381,
+          "252": 13.6684,
+          "504": 13.904,
+          "756": 14.175,
+          "1008": 14.3973,
+          "1260": 14.5552,
+          "2520": 14.6878
+        },
+        "implied_inflation": {
+          "126": 9.3347,
+          "252": 7.3945,
+          "378": 6.5817,
+          "504": 6.2765,
+          "630": 6.201,
+          "756": 6.2264,
+          "882": 6.2929,
+          "1008": 6.3714,
+          "1134": 6.449,
+          "1260": 6.5197,
+          "1386": 6.5816,
+          "1512": 6.6337,
+          "1638": 6.6764,
+          "1764": 6.7104,
+          "1890": 6.7364,
+          "2016": 6.7553,
+          "2142": 6.7679,
+          "2268": 6.7748,
+          "2394": 6.7769,
+          "2520": 6.7749
+        },
+        "real_rate": {
+          "126": 3.9359,
+          "252": 5.8419,
+          "378": 6.7455,
+          "504": 7.177,
+          "630": 7.384,
+          "756": 7.4826,
+          "882": 7.5275,
+          "1008": 7.5451,
+          "1134": 7.5483,
+          "1260": 7.5436,
+          "1386": 7.5343,
+          "1512": 7.5223,
+          "1638": 7.5089,
+          "1764": 7.4947,
+          "1890": 7.4802,
+          "2016": 7.4657,
+          "2142": 7.4513,
+          "2268": 7.4374,
+          "2394": 7.4238,
+          "2520": 7.4108
+        }
+      }
+    }
+  },
+  "copom": {
+    "meeting": 282,
+    "decision_date": "2026-11-04",
+    "selic": 13.75,
+    "vote_for": 7,
+    "vote_against": 0,
+    "projections": {
+      "2026": 5.6,
+      "2027": 4.7,
+      "2028Q2": 3.5,
+      "previous_2026": 5.2,
+      "previous_2027": 3.9
+    },
+    "fx_assumption": 5.2,
+    "target": 3.0,
+    "ceiling": 4.5,
+    "source": {
+      "label": "BCB · Copom 282nd meeting statement",
+      "date": "2026-11-04",
+      "url": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom"
+    },
+    "source_api": "https://www.bcb.gov.br/api/servico/sitebcb/copom/comunicados_detalhes?nro_reuniao=282",
+    "next_meeting": "2026-12-09",
+    "next_minutes": "2026-12-15",
+    "minutes": {
+      "date": "2026-11-10",
+      "wording_pt": {
+        "stance": "substancialmente contracionista",
+        "uncertainty": "aumento significativo da incerteza"
+      },
+      "guidance": false,
+      "sources": [
+        {
+          "label": "DGABC (Estadão Conteúdo) · Ata: Selic substancialmente contracionista e aumento significativo da incerteza",
+          "date": "2026-11-10",
+          "url": "https://www.dgabc.com.br/Noticia/4367845/ata-contexto-tem-selic-substancialmente-contracionista-e-aumento-significativo-da-incerteza"
+        },
+        {
+          "label": "BCB · Copom minutes",
+          "date": "2026-11-10",
+          "url": "https://www.bcb.gov.br/publicacoes/atascopom"
+        }
+      ]
+    }
+  },
+  "fed": {
+    "decision_date": "2026-10-28",
+    "lower": 3.75,
+    "upper": 4.0,
+    "dissents_for_hike": 2,
+    "next_meeting": "2026-12-09",
+    "source": {
+      "label": "Federal Reserve · FOMC statement",
+      "date": "2026-10-28",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm"
+    }
+  },
+  "press": {
+    "di_futures": {
+      "2026-11-25_settlement": {
+        "jan28": 14.293
+      },
+      "2026-11-26_settlement": {
+        "jan28": 14.185
+      },
+      "2026-11-27_settlement": {
+        "jan28": 13.672
+      },
+      "2026-11-30": {
+        "jan28": 13.56
+      },
+      "2026-12-03_settlement": {
+        "jan28": 13.681,
+        "jan35": 14.317
+      },
+      "2026-12-04": {
+        "jan28": 13.76,
+        "jan35": 14.465
+      },
+      "nov27_jan31_intraday_fall_bp": 97,
+      "nov27_limit_halt": true,
+      "maturity_jan28": "2028-01-03",
+      "status": "B3 settlements (ajustes) for 25 to 27 November and 3 December; closing rates on 30 November and 4 December",
+      "sources": [
+        {
+          "label": "Rico aos Poucos · Juros futuros caem de novo com efeito Trabuco (B3 settlements 25 to 27 Nov)",
+          "date": "2026-11-30",
+          "url": "https://ricoaospoucos.com.br/artigos/juros-futuros-caem-de-novo-com-efeito-trabuco-e-caged-fraco-nov-2026"
+        },
+        {
+          "label": "Jornal do Comércio · Juros futuros têm queda de quase 100 pontos-base após anúncio de Trabuco",
+          "date": "2026-11-27",
+          "url": "https://www.jornaldocomercio.com/economia/2026/11/1271985-juros-futuros-tem-queda-de-quase-100-pontos-base-apos-anuncio-de-trabuco.html"
+        },
+        {
+          "label": "ISTOÉ Dinheiro · Juros futuros hoje, 4 December (3 December settlements)",
+          "date": "2026-12-04",
+          "url": "https://istoedinheiro.com.br/juros-futuros-hoje-taxas-di-04-12-2026"
+        },
+        {
+          "label": "Brasil em Folhas · Taxas de juros futuros fecham em alta nesta sexta-feira",
+          "date": "2026-12-04",
+          "url": "https://brasilemfolhas.com.br/2026/12/taxas-de-juros-futuros-fecham-em-alta-nesta-sexta-feira/"
+        }
+      ]
+    },
+    "fiscal": {
+      "target_2027_bn": 73.2,
+      "target_2027_pct_gdp": 0.5,
+      "floor_2027_bn": 36.6,
+      "bill": "PLP 299/2026",
+      "senate_vote": "2026-11-18",
+      "camara_vote": "2026-11-23",
+      "camara_for": 353,
+      "camara_against": 128,
+      "signed": "2026-11-24",
+      "centre_binding": false,
+      "contingency_allowed": true,
+      "spending_growth_cap_pct": 2.0,
+      "spending_growth_normal_pct": 2.5,
+      "carve_out_2026_bn": 10.5,
+      "impact_2027_low_bn": 45.1,
+      "impact_2027_high_bn": 56.1,
+      "second_package_low_bn": 70,
+      "second_package_high_bn": 80,
+      "second_package_filed": false,
+      "health_education_report": "2026-12-03",
+      "report_denied": true,
+      "sources": [
+        {
+          "label": "Exame · Câmara aprova texto-base do pacote fiscal (PLP 299/2026)",
+          "date": "2026-11-23",
+          "url": "https://exame.com/brasil/camara-aprova-texto-base-do-pacote-fiscal-do-governo-lula/"
+        },
+        {
+          "label": "InfoMoney · Câmara aprova pacote fiscal proposto pelo governo Lula",
+          "date": "2026-11-23",
+          "url": "https://www.infomoney.com.br/politica/camara-aprova-pacote-fiscal-proposto-pelo-governo-lula/"
+        },
+        {
+          "label": "InfoMoney · Lula sanciona pacote fiscal",
+          "date": "2026-11-24",
+          "url": "https://www.infomoney.com.br/politica/lula-sanciona-pacote-fiscal-e-permite-retirada-de-ate-r-105-bi-da-meta-deste-ano/"
+        },
+        {
+          "label": "Jornal do Comércio · Taxas de juros sobem à espera de pacote fiscal",
+          "date": "2026-12-03",
+          "url": "https://www.jornaldocomercio.com/economia/2026/12/1272684-taxas-de-juros-sobem-a-espera-de-pacote-fiscal-mesmo-apos-queda-da-producao-industrial.html"
+        }
+      ]
+    },
+    "team": {
+      "accepted": "2026-11-26",
+      "named": "2026-11-27",
+      "minister": "Luiz Carlos Trabuco",
+      "takes_office": "2027",
+      "outgoing": "Dario Durigan",
+      "sources": [
+        {
+          "label": "SBT News · Trabuco agradece a Durigan e diz que não começará do zero",
+          "date": "2026-12-01",
+          "url": "https://sbtnews.sbt.com.br/noticia/economia/trabuco-agradece-a-durigan-e-diz-que-nao-comecara-do-zero"
+        }
+      ]
+    }
+  },
+  "holidays_b3": [
+    "2026-11-20",
+    "2026-12-25",
+    "2027-01-01",
+    "2027-02-08",
+    "2027-02-09",
+    "2027-03-26",
+    "2027-04-21",
+    "2027-05-27",
+    "2027-09-07",
+    "2027-10-12",
+    "2027-11-02",
+    "2027-11-15"
+  ]
+}

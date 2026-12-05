@@ -1,0 +1,483 @@
+{
+  "schema_version": 1,
+  "id": "2026-12-05",
+  "as_of": "2026-12-05",
+  "data_as_of": "2026-12-04",
+  "status": "not_entered",
+  "inputs_file": "research/thesis_snapshot_2026-12-05.json",
+  "previous_file": "research/copom_2026-11-05.json",
+  "decision": {
+    "meeting": 282,
+    "date": "2026-11-04",
+    "selic": 13.75,
+    "cdi": 13.65,
+    "vote_for": 7,
+    "vote_against": 0,
+    "projections": {
+      "2026": 5.6,
+      "2027": 4.7,
+      "2028Q2": 3.5,
+      "previous_2026": 5.2,
+      "previous_2027": 3.9
+    },
+    "fx_assumption": 5.2,
+    "target": 3.0,
+    "ceiling": 4.5,
+    "minutes": "2026-11-10",
+    "next_meeting": "2026-12-09",
+    "next_minutes": "2026-12-15"
+  },
+  "fed": {
+    "lower": 3.75,
+    "upper": 4.0,
+    "next_meeting": "2026-12-09"
+  },
+  "contract": {
+    "ticker": "DI1F28",
+    "maturity": "2028-01-03",
+    "business_days": 270,
+    "rate": 13.76,
+    "previous_settlement": 13.681,
+    "anbima_interpolated": 13.699785155212307,
+    "previous_note": 14.39,
+    "fall_since_note_bp": 63.00000000000008,
+    "settlements": {
+      "2026-11-25": 14.293,
+      "2026-11-26": 14.185,
+      "2026-11-27": 13.672,
+      "2026-12-03": 13.681
+    },
+    "close_2026_11_30": 13.56,
+    "trabuco_day_bp": 51.29999999999999,
+    "jan35": 14.465,
+    "jan35_week_bp": 14.799999999999969,
+    "jan31_trabuco_bp": 97,
+    "dv01_per_contract": 8.203228360172943
+  },
+  "priced": {
+    "hikes_bp_by_mid_2027": 14.958399299813419,
+    "survey_path_average": 13.298461916066495,
+    "gap_pp": 0.4615380839335046,
+    "previous_gap_pp": 1.4087958032338612,
+    "previous_hikes_bp": 103.01629597270659,
+    "closed_by_market_pp": 0.6300000000000008,
+    "closed_by_survey_pp": 0.31725771930035584,
+    "market_share": 66.50777155612076,
+    "market_end_2027": 13.98893561466727,
+    "gap_end_2027_pp": 0.9889356146672696,
+    "forwards": [
+      {
+        "from_du": 21,
+        "to_du": 42,
+        "forward_cdi": 13.665306458083283,
+        "selic_equivalent": 13.765306458083282
+      },
+      {
+        "from_du": 42,
+        "to_du": 63,
+        "forward_cdi": 13.628811858630607,
+        "selic_equivalent": 13.728811858630607
+      },
+      {
+        "from_du": 63,
+        "to_du": 126,
+        "forward_cdi": 13.60500963841329,
+        "selic_equivalent": 13.705009638413289
+      },
+      {
+        "from_du": 126,
+        "to_du": 252,
+        "forward_cdi": 13.698708079068545,
+        "selic_equivalent": 13.798708079068545
+      },
+      {
+        "from_du": 252,
+        "to_du": 504,
+        "forward_cdi": 14.140088327098832,
+        "selic_equivalent": 14.240088327098832
+      },
+      {
+        "from_du": 504,
+        "to_du": 756,
+        "forward_cdi": 14.71893582078392,
+        "selic_equivalent": 14.818935820783919
+      },
+      {
+        "from_du": 756,
+        "to_du": 1008,
+        "forward_cdi": 15.066800295961368,
+        "selic_equivalent": 15.166800295961368
+      },
+      {
+        "from_du": 1008,
+        "to_du": 1260,
+        "forward_cdi": 15.188982468239832,
+        "selic_equivalent": 15.288982468239832
+      },
+      {
+        "from_du": 1260,
+        "to_du": 2520,
+        "forward_cdi": 14.820553487227151,
+        "selic_equivalent": 14.920553487227151
+      }
+    ],
+    "forwards_compare": [
+      {
+        "from_du": 21,
+        "to_du": 42,
+        "forward_cdi": 13.669866383191632,
+        "selic_equivalent": 13.769866383191632
+      },
+      {
+        "from_du": 42,
+        "to_du": 63,
+        "forward_cdi": 13.834285082561104,
+        "selic_equivalent": 13.934285082561104
+      },
+      {
+        "from_du": 63,
+        "to_du": 126,
+        "forward_cdi": 14.133378025754206,
+        "selic_equivalent": 14.233378025754206
+      },
+      {
+        "from_du": 126,
+        "to_du": 252,
+        "forward_cdi": 14.683342927819009,
+        "selic_equivalent": 14.783342927819008
+      },
+      {
+        "from_du": 252,
+        "to_du": 504,
+        "forward_cdi": 15.366016540599459,
+        "selic_equivalent": 15.466016540599458
+      },
+      {
+        "from_du": 504,
+        "to_du": 756,
+        "forward_cdi": 15.736791228772029,
+        "selic_equivalent": 15.836791228772029
+      },
+      {
+        "from_du": 756,
+        "to_du": 1008,
+        "forward_cdi": 15.74563224899801,
+        "selic_equivalent": 15.84563224899801
+      },
+      {
+        "from_du": 1008,
+        "to_du": 1260,
+        "forward_cdi": 15.590126126040893,
+        "selic_equivalent": 15.690126126040893
+      },
+      {
+        "from_du": 1260,
+        "to_du": 2520,
+        "forward_cdi": 14.972700258616367,
+        "selic_equivalent": 15.072700258616367
+      }
+    ],
+    "survey_path": [
+      [
+        "2026-12-04",
+        13.75
+      ],
+      [
+        "2026-12-31",
+        13.75
+      ],
+      [
+        "2027-12-31",
+        13.0
+      ],
+      [
+        "2028-12-31",
+        11.25
+      ],
+      [
+        "2029-12-31",
+        10.75
+      ]
+    ]
+  },
+  "curve": {
+    "date": "2026-12-04",
+    "compare_date": "2026-11-04",
+    "fixed": {
+      "21": 13.7195,
+      "42": 13.6924,
+      "63": 13.6712,
+      "126": 13.6381,
+      "252": 13.6684,
+      "504": 13.904,
+      "756": 14.175,
+      "1008": 14.3973,
+      "1260": 14.5552,
+      "2520": 14.6878
+    },
+    "two_year": 13.904,
+    "two_year_previous": 14.8272,
+    "two_year_change_bp": -92.31999999999996,
+    "two_year_trabuco": 13.7223,
+    "two_year_since_trabuco_bp": 18.16999999999993,
+    "breakeven_2y": 6.2765,
+    "breakeven_2y_previous": 6.6495,
+    "real_2y": 7.177,
+    "real_2y_previous": 7.6678,
+    "breakeven_share": 43.18129196573276,
+    "first_round_breakeven_share": 61.3343587771582
+  },
+  "focus": {
+    "date": "2026-11-27",
+    "previous_date": "2026-10-30",
+    "selic": {
+      "2026": 13.75,
+      "2027": 13.0,
+      "2028": 11.25,
+      "2029": 10.75
+    },
+    "ipca": {
+      "2026": 5.1715,
+      "2027": 5.1885,
+      "2028": 4.0,
+      "2029": 4.0
+    },
+    "fx": {
+      "2026": 5.6,
+      "2027": 5.5,
+      "2028": 5.512,
+      "2029": 5.55
+    },
+    "previous_selic": {
+      "2026": 13.5,
+      "2027": 12.5,
+      "2028": 11.0,
+      "2029": 10.25
+    },
+    "previous_ipca": {
+      "2026": 5.2166,
+      "2027": 4.7646,
+      "2028": 4.0,
+      "2029": 3.98
+    },
+    "previous_fx": {
+      "2026": 5.3428,
+      "2027": 5.4,
+      "2028": 5.4,
+      "2029": 5.45
+    }
+  },
+  "fx": {
+    "previous": 5.4775,
+    "high": 5.9705,
+    "high_date": "2026-11-23",
+    "before_named": 5.7443,
+    "named": 5.5427,
+    "named_move_pct": -3.5095660045610377,
+    "latest": 5.6931,
+    "date": "2026-12-04",
+    "since_note_pct": 3.9361022364217346,
+    "since_named_pct": 2.713478990383744,
+    "vs_copom_assumption_pct": 9.48269230769232,
+    "monthly_carry_pct": 0.7596609322517267
+  },
+  "oil": {
+    "date": "2026-12-01",
+    "previous_date": "2026-11-03",
+    "previous": 107.03,
+    "latest": 98.28,
+    "change_pct": -8.175277959450622,
+    "brl_barrel_previous": 587.937196,
+    "brl_barrel": 547.252524,
+    "brl_barrel_change_pct": -6.919901016094244,
+    "brl_barrel_before_vote": 646.2984200000001
+  },
+  "us2y": {
+    "previous": 4.58,
+    "latest": 4.86,
+    "date": "2026-12-03",
+    "change_bp": 28.000000000000025
+  },
+  "fiscal": {
+    "target_2027_bn": 73.2,
+    "target_2027_pct_gdp": 0.5,
+    "floor_2027_bn": 36.6,
+    "bill": "PLP 299/2026",
+    "senate_vote": "2026-11-18",
+    "camara_vote": "2026-11-23",
+    "camara_for": 353,
+    "camara_against": 128,
+    "signed": "2026-11-24",
+    "centre_binding": false,
+    "contingency_allowed": true,
+    "spending_growth_cap_pct": 2.0,
+    "spending_growth_normal_pct": 2.5,
+    "carve_out_2026_bn": 10.5,
+    "impact_2027_low_bn": 45.1,
+    "impact_2027_high_bn": 56.1,
+    "second_package_low_bn": 70,
+    "second_package_high_bn": 80,
+    "second_package_filed": false,
+    "health_education_report": "2026-12-03",
+    "report_denied": true
+  },
+  "team": {
+    "accepted": "2026-11-26",
+    "named": "2026-11-27",
+    "minister": "Luiz Carlos Trabuco",
+    "takes_office": "2027",
+    "outgoing": "Dario Durigan"
+  },
+  "rule": {
+    "written": "2026-10-27",
+    "defined": "2026-11-05",
+    "conditions": {
+      "copom_holds": true,
+      "firm_on_inflation": true,
+      "budget_target_in_law": false
+    },
+    "entry_floor": 14.0,
+    "floor_met_since_named": false,
+    "expires": "2026-12-09",
+    "entered": false
+  },
+  "plan": {
+    "contracts": 116,
+    "dv01": 1002.6239418553887,
+    "dv01_brl": 1000.0,
+    "stop_bp": 50.0,
+    "target_bp": 100.0,
+    "entries": [
+      {
+        "key": "note",
+        "date": "2026-11-04",
+        "rate": 14.39,
+        "allowed": false,
+        "move_bp": 63.00000000000008,
+        "above_floor": true,
+        "pnl_brl": 65037.94055238803
+      },
+      {
+        "key": "law",
+        "date": "2026-11-25",
+        "rate": 14.293,
+        "allowed": false,
+        "move_bp": 53.29999999999995,
+        "above_floor": true,
+        "pnl_brl": 52049.31164695049
+      },
+      {
+        "key": "named",
+        "date": "2026-11-27",
+        "rate": 13.672,
+        "allowed": false,
+        "move_bp": -8.799999999999919,
+        "above_floor": false,
+        "pnl_brl": -8341.73609433102
+      }
+    ],
+    "gap_exit_pp": 0.5,
+    "gap_exit_met": true,
+    "gap_at_floor_pp": 0.7015380839335048,
+    "hikes_at_floor_bp": 47.60480734094381,
+    "floor_distance_bp": 24.00000000000002
+  },
+  "sources": [
+    {
+      "key": "copom_minutes",
+      "label": "BCB · Copom minutes",
+      "date": "2026-11-10",
+      "url": "https://www.bcb.gov.br/publicacoes/atascopom"
+    },
+    {
+      "key": "ptax",
+      "label": "BCB · PTAX",
+      "date": "2026-12-04",
+      "url": "https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/"
+    },
+    {
+      "key": "anbima",
+      "label": "ANBIMA · Term structure, 27 November to 4 December",
+      "date": "2026-12-04",
+      "url": "https://www.anbima.com.br/informacoes/est-termo/CZ.asp"
+    },
+    {
+      "key": "focus",
+      "label": "BCB · Focus",
+      "date": "2026-11-27",
+      "url": "https://olinda.bcb.gov.br/olinda/servico/Expectativas/versao/v1/odata/"
+    },
+    {
+      "key": "treasury",
+      "label": "U.S. Treasury · Par yields",
+      "date": "2026-12-03",
+      "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve"
+    },
+    {
+      "key": "brent",
+      "label": "EIA · Brent spot, via FRED",
+      "date": "2026-12-01",
+      "url": "https://fred.stlouisfed.org/series/DCOILBRENTEU"
+    },
+    {
+      "key": "copom_minutes_press",
+      "label": "DGABC (Estadão Conteúdo) · Ata: Selic substancialmente contracionista e aumento significativo da incerteza",
+      "date": "2026-11-10",
+      "url": "https://www.dgabc.com.br/Noticia/4367845/ata-contexto-tem-selic-substancialmente-contracionista-e-aumento-significativo-da-incerteza"
+    },
+    {
+      "key": "di_futures",
+      "label": "Rico aos Poucos · Juros futuros caem de novo com efeito Trabuco (B3 settlements 25 to 27 Nov)",
+      "date": "2026-11-30",
+      "url": "https://ricoaospoucos.com.br/artigos/juros-futuros-caem-de-novo-com-efeito-trabuco-e-caged-fraco-nov-2026"
+    },
+    {
+      "key": "di_futures",
+      "label": "Jornal do Comércio · Juros futuros têm queda de quase 100 pontos-base após anúncio de Trabuco",
+      "date": "2026-11-27",
+      "url": "https://www.jornaldocomercio.com/economia/2026/11/1271985-juros-futuros-tem-queda-de-quase-100-pontos-base-apos-anuncio-de-trabuco.html"
+    },
+    {
+      "key": "di_futures",
+      "label": "ISTOÉ Dinheiro · Juros futuros hoje, 4 December (3 December settlements)",
+      "date": "2026-12-04",
+      "url": "https://istoedinheiro.com.br/juros-futuros-hoje-taxas-di-04-12-2026"
+    },
+    {
+      "key": "di_futures",
+      "label": "Brasil em Folhas · Taxas de juros futuros fecham em alta nesta sexta-feira",
+      "date": "2026-12-04",
+      "url": "https://brasilemfolhas.com.br/2026/12/taxas-de-juros-futuros-fecham-em-alta-nesta-sexta-feira/"
+    },
+    {
+      "key": "fiscal",
+      "label": "Exame · Câmara aprova texto-base do pacote fiscal (PLP 299/2026)",
+      "date": "2026-11-23",
+      "url": "https://exame.com/brasil/camara-aprova-texto-base-do-pacote-fiscal-do-governo-lula/"
+    },
+    {
+      "key": "fiscal",
+      "label": "InfoMoney · Câmara aprova pacote fiscal proposto pelo governo Lula",
+      "date": "2026-11-23",
+      "url": "https://www.infomoney.com.br/politica/camara-aprova-pacote-fiscal-proposto-pelo-governo-lula/"
+    },
+    {
+      "key": "fiscal",
+      "label": "InfoMoney · Lula sanciona pacote fiscal",
+      "date": "2026-11-24",
+      "url": "https://www.infomoney.com.br/politica/lula-sanciona-pacote-fiscal-e-permite-retirada-de-ate-r-105-bi-da-meta-deste-ano/"
+    },
+    {
+      "key": "fiscal",
+      "label": "Jornal do Comércio · Taxas de juros sobem à espera de pacote fiscal",
+      "date": "2026-12-03",
+      "url": "https://www.jornaldocomercio.com/economia/2026/12/1272684-taxas-de-juros-sobem-a-espera-de-pacote-fiscal-mesmo-apos-queda-da-producao-industrial.html"
+    },
+    {
+      "key": "team",
+      "label": "SBT News · Trabuco agradece a Durigan e diz que não começará do zero",
+      "date": "2026-12-01",
+      "url": "https://sbtnews.sbt.com.br/noticia/economia/trabuco-agradece-a-durigan-e-diz-que-nao-comecara-do-zero"
+    }
+  ]
+}

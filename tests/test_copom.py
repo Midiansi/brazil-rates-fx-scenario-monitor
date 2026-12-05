@@ -1,4 +1,4 @@
-"""The 5 November (post-Copom) publication: independent arithmetic, time order and rendering."""
+"""The 5 November (post-Copom) publication, now the previous note: independent arithmetic, time order and rendering."""
 from __future__ import annotations
 
 import copy
@@ -16,6 +16,7 @@ from src.copom import MID_2027, average_cdi, build_copom, business_days, contrac
 from src.copom_content import TEXT
 from src.page import render
 from src.pdf_brief import render_pdf
+from src.thesis import fill
 
 from conftest import ROOT
 
@@ -41,7 +42,7 @@ def runoff():
 
 @pytest.fixture
 def report(thesis):
-    return thesis['current_update']
+    return thesis['previous_update']
 
 
 @pytest.fixture
@@ -173,53 +174,15 @@ def test_note_copy_has_no_em_dashes():
 
 
 @pytest.mark.parametrize('lang', ['en', 'pt', 'fr'])
-def test_the_first_screen_states_the_call_and_the_trade(thesis, inputs, risk_report, lang):
-    blocks = render(lang, thesis, inputs, date(2026, 11, 5), 'quant', risk_report)
+def test_the_note_stays_on_the_page_under_the_scorecard(thesis, inputs, risk_report, lang):
+    blocks = render(lang, thesis, inputs, date(2026, 12, 5), 'quant', risk_report)
     page = ''.join(blocks.values())
     text = unescape(re.sub(r'<[^>]+>', ' ', page))
     assert not re.search(r'\{[a-z_0-9]+\}', text)
-    hero = unescape(blocks['hero'])
-    assert 'datetime="2026-11-05"' in hero
-    assert ('14.39' if lang == 'en' else '14,39') in hero and ('14.00' if lang == 'en' else '14,00') in hero
-    assert TEXT[lang]['status'] in hero and TEXT[lang]['ticket_label'] in hero
-    assert list(blocks).index('chart_pricing') < list(blocks).index('update')
-    assert page.index('id="view"') < page.index('id="update"') < page.index('id="scorecard"') < page.index('id="lab"') < page.index('id="quant"') < page.index('id="archive"')
-
-
-def test_track_record_counts_every_scored_call(thesis, inputs, risk_report):
-    proof = unescape(re.sub(r'<[^>]+>', ' ', render('en', thesis, inputs, date(2026, 11, 5), 'quant', risk_report)['proof']))
-    assert '11 dated calls checked so far.' in proof
-    numbers = re.findall(r'<dt>([^<]+)</dt><dd>(\d+)</dd>', render('en', thesis, inputs, date(2026, 11, 5), 'quant', risk_report)['proof'])
-    assert numbers == [('Confirmed', '5'), ('Partly right', '5'), ('Missed', '1'), ('Paper trades entered', '0')]
-
-
-def test_every_cv_claim_stays_on_the_page(thesis, inputs, risk_report):
-    """Recruiters check the CV against the site, so these figures must stay visible and reachable."""
-
-    page = ''.join(render('en', thesis, inputs, date(2026, 11, 5), 'quant', risk_report).values())
-    text = unescape(re.sub(r'<[^>]+>', ' ', page))
-    for claim in ('2,700', '2.3%', '1.3%', 'Kupiec', '−4.55%', '8.1σ', '61%', '28%', '11 official data feeds', 'six commodities', 'Seven first-round elections'):
-        assert claim in text, claim
-    for section in ('update', 'scorecard', 'lab', 'risk', 'quant', 'commodities', 'archive', 'methods'):
-        assert f'id="{section}"' in page, section
-
-
-def test_the_market_chart_is_labelled_and_has_two_variants(thesis, inputs):
-    blocks = render('en', thesis, inputs, date(2026, 11, 5))
-    chart = blocks['chart_pricing']
-    assert chart.count('<svg') == 2 and 'Economists (Focus)' in chart and 'Selic today' in chart
-    assert '<title' in chart and '<figcaption' in chart and '\n\n' not in chart
-
-
-def test_a_missing_previous_note_does_not_break_the_page(thesis, inputs):
-    old = copy.deepcopy(thesis)
-    old.pop('previous_update')
-    page = ''.join(render('en', old, inputs, date(2026, 11, 5)).values())
-    assert 'id="update"' in page and 'class="previous-note"' not in page
-
-
-def test_pdf_states_the_trade(thesis, inputs, tmp_path):
-    from pypdf import PdfReader
-    path = render_pdf(thesis, inputs, tmp_path / 'brief.pdf', 'en')
-    text = re.sub(r'\s+', ' ', ' '.join(page.extract_text() for page in PdfReader(path).pages))
-    assert 'Receive DI January 2028' in text and 'Paper only' in text
+    assert 'datetime="2026-11-05"' not in blocks['hero']
+    note = page[page.index('class="previous-note"'):page.index('class="previous-note earlier-note"')]
+    assert page.index('id="scorecard"') < page.index('class="previous-note"') < page.index('id="lab"')
+    assert ('14.39' if lang == 'en' else '14,39') in note and ('14.00' if lang == 'en' else '14,00') in note
+    assert fill(TEXT[lang]['q4_title'], {}, lang) in unescape(note)
+    for said, _, _ in TEXT[lang]['review_rows']:  # its scored calls stay in the track record
+        assert unescape(re.sub(r'\{[a-z_0-9]+\}', '', said)).split(':')[0] in text

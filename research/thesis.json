@@ -7,7 +7,7 @@
   "previous_id": "2026-10-05",
   "previous_file": "research/thesis_2026-10-05.json",
   "inputs_file": "research/thesis_snapshot_2026-10-06.json",
-  "note": "Historical 6 October thesis and study, retained for reproducibility. The active publication is current_update_file (27 October, after the runoff); it has separately frozen inputs, a dated review and the current decision. The 16 October note remains in research/update_2026-10-16.json and outputs/archive/2026-10-16/. The daily updater changes no publication.",
+  "note": "Historical 6 October thesis and study, retained for reproducibility. The active publication is current_update_file (5 December, before the Copom); it has separately frozen inputs, a dated review and the current decision. previous_update_file (5 November) and earlier_update_file (27 October) stay on the page under the scorecard. The 16 October note remains in research/update_2026-10-16.json and outputs/archive/2026-10-16/. The daily updater changes no publication.",
   "election": {
     "first_round": "2026-10-04",
     "runoff": "2026-10-25"
@@ -525,6 +525,7 @@
   },
   "study_file": "research/study_2026-10-06.json",
   "study_inputs_file": "research/study_inputs_2026-10-06.json",
-  "current_update_file": "research/copom_2026-11-05.json",
-  "previous_update_file": "research/runoff_2026-10-27.json"
+  "current_update_file": "research/fiscal_2026-12-05.json",
+  "previous_update_file": "research/copom_2026-11-05.json",
+  "earlier_update_file": "research/runoff_2026-10-27.json"
 }
