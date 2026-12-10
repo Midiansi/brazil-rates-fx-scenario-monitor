@@ -4,10 +4,10 @@
    "benchmark": "Brent crude, spot (EIA)",
    "frequency": "Daily",
    "label": "Oil",
-   "latest": 98.28,
-   "latest_date": "2026-12-01",
-   "previous": 99.13,
-   "previous_date": "2026-11-30",
+   "latest": 101.36,
+   "latest_date": "2026-12-08",
+   "previous": 95.19,
+   "previous_date": "2026-12-07",
    "series_id": "DCOILBRENTEU",
    "source": "U.S. Energy Information Administration via FRED",
    "source_url": "https://fred.stlouisfed.org/series/DCOILBRENTEU",
@@ -55,26 +55,6 @@
  },
  "history": {
   "brent": [
-   [
-    "2026-10-07",
-    126.0
-   ],
-   [
-    "2026-10-08",
-    130.18
-   ],
-   [
-    "2026-10-09",
-    130.03
-   ],
-   [
-    "2026-10-12",
-    129.95
-   ],
-   [
-    "2026-10-13",
-    125.78
-   ],
    [
     "2026-10-14",
     126.55
@@ -214,13 +194,29 @@
    [
     "2026-12-01",
     98.28
+   ],
+   [
+    "2026-12-02",
+    101.81
+   ],
+   [
+    "2026-12-03",
+    99.52
+   ],
+   [
+    "2026-12-04",
+    96.89
+   ],
+   [
+    "2026-12-07",
+    95.19
+   ],
+   [
+    "2026-12-08",
+    101.36
    ]
   ],
   "ptax": [
-   [
-    "2026-07-30",
-    5.0736
-   ],
    [
     "2026-07-31",
     5.077
@@ -576,13 +572,13 @@
    [
     "2026-12-08",
     5.7723
+   ],
+   [
+    "2026-12-09",
+    5.685
    ]
   ],
   "us_2y": [
-   [
-    "2026-10-09",
-    4.8
-   ],
    [
     "2026-10-13",
     4.79
@@ -738,76 +734,80 @@
    [
     "2026-12-08",
     4.83
+   ],
+   [
+    "2026-12-09",
+    4.78
    ]
   ]
  },
  "note": "Written by scripts/refresh_market_data.py from official feeds. A failed source keeps its last good value; see refresh.sources.",
  "refresh": {
-  "attempted_at": "2026-12-09T06:47:44Z",
+  "attempted_at": "2026-12-10T10:27:10Z",
   "sources": {
    "brent": {
     "error": "",
-    "last_success": "2026-12-09T06:47:44Z",
+    "last_success": "2026-12-10T10:27:10Z",
     "source": "FRED DCOILBRENTEU",
     "status": "ok"
    },
    "fed_range": {
     "error": "",
-    "last_success": "2026-12-09T06:47:44Z",
+    "last_success": "2026-12-10T10:27:10Z",
     "source": "New York Fed (EFFR feed)",
     "status": "ok"
    },
    "focus_fx": {
     "error": "",
-    "last_success": "2026-12-09T06:47:44Z",
+    "last_success": "2026-12-10T10:27:10Z",
     "source": "BCB Focus",
     "status": "ok"
    },
    "focus_ipca": {
     "error": "",
-    "last_success": "2026-12-09T06:47:44Z",
+    "last_success": "2026-12-10T10:27:10Z",
     "source": "BCB Focus",
     "status": "ok"
    },
    "focus_selic": {
     "error": "",
-    "last_success": "2026-12-09T06:47:44Z",
+    "last_success": "2026-12-10T10:27:10Z",
     "source": "BCB Focus",
     "status": "ok"
    },
    "iron_ore": {
     "error": "",
-    "last_success": "2026-12-09T06:47:44Z",
+    "last_success": "2026-12-10T10:27:10Z",
     "source": "FRED PIORECRUSDM",
     "status": "ok"
    },
    "ptax": {
     "error": "",
-    "last_success": "2026-12-09T06:47:44Z",
+    "last_success": "2026-12-10T10:27:10Z",
     "source": "BCB PTAX",
     "status": "ok"
    },
    "selic_target": {
     "error": "",
-    "last_success": "2026-12-09T06:47:44Z",
+    "last_success": "2026-12-10T10:27:10Z",
     "source": "BCB SGS 432",
     "status": "ok"
    },
    "soybeans": {
     "error": "",
-    "last_success": "2026-12-09T06:47:44Z",
+    "last_success": "2026-12-10T10:27:10Z",
     "source": "FRED PSOYBUSDM",
     "status": "ok"
    },
    "sugar": {
     "error": "",
-    "last_success": "2026-12-09T06:47:44Z",
+    "last_success": "2026-12-10T10:27:10Z",
     "source": "FRED PSUGAISAUSDM",
     "status": "ok"
    },
    "us_yields": {
     "error": "",
-    "last_success": "2026-12-09T06:47:44Z",
+    "last_success": "2026-12-10T10:27:10Z",
     "source": "U.S. Treasury par yield curve",
     "status": "ok"
    }
@@ -821,9 +821,9 @@
    "additional_source_url": "https://www.newyorkfed.org/markets/reference-rates/effr",
    "frequency": "daily",
    "label": "Selic target minus federal-funds target-range midpoint",
-   "latest_observation_date": "2026-12-07",
+   "latest_observation_date": "2026-12-08",
    "source": "Derived: BCB SGS 432 and New York Fed (EFFR feed)",
-   "source_url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.432/dados?formato=json&dataInicial=17/09/2026&dataFinal=09/12/2026",
+   "source_url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.432/dados?formato=json&dataInicial=17/09/2026&dataFinal=10/12/2026",
    "unit": "percentage points",
    "value": 9.875
   },
@@ -831,7 +831,7 @@
    "effective_since": "2026-09-17",
    "frequency": "daily",
    "label": "Federal-funds target range",
-   "latest_observation_date": "2026-12-07",
+   "latest_observation_date": "2026-12-08",
    "lower": 3.75,
    "midpoint": 3.875,
    "source": "New York Fed (EFFR feed)",
@@ -891,68 +891,68 @@
    }
   },
   "ptax_usd_brl_midpoint": {
-   "buying_rate": 5.772,
-   "five_business_day_change_percent": 3.6635957114379503,
+   "buying_rate": 5.6847,
+   "five_business_day_change_percent": 1.683092167629563,
    "frequency": "daily",
    "label": "USD/BRL PTAX midpoint",
-   "latest_observation_date": "2026-12-08",
-   "latest_observation_timestamp": "2026-12-08T13:05:25.166955",
-   "one_month_change_percent": 4.9318305762588555,
-   "selling_rate": 5.7726,
+   "latest_observation_date": "2026-12-09",
+   "latest_observation_timestamp": "2026-12-09T13:04:38.045005",
+   "one_month_change_percent": 3.095587835264668,
+   "selling_rate": 5.6853,
    "source": "BCB PTAX",
    "source_url": "https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/",
    "twenty_observation_range": {
-    "end_date": "2026-12-08",
+    "end_date": "2026-12-09",
     "high": 5.9704999999999995,
     "low": 5.5427,
     "midpoint": 5.7566,
-    "start_date": "2026-11-10",
+    "start_date": "2026-11-11",
     "width": 0.4277999999999995
    },
    "unit": "BRL per USD",
-   "value": 5.7722999999999995
+   "value": 5.6850000000000005
   },
   "selic_target": {
    "effective_since": "2026-09-17",
    "frequency": "daily",
    "label": "BCB Selic target",
-   "latest_observation_date": "2026-12-09",
+   "latest_observation_date": "2026-12-10",
    "source": "BCB SGS 432",
-   "source_url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.432/dados?formato=json&dataInicial=17/09/2026&dataFinal=09/12/2026",
+   "source_url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.432/dados?formato=json&dataInicial=17/09/2026&dataFinal=10/12/2026",
    "unit": "% p.a.",
    "value": 13.75
   },
   "us_10_year_treasury": {
-   "five_business_day_change_pp": -0.04999999999999982,
+   "five_business_day_change_pp": -0.15000000000000036,
    "frequency": "daily",
    "label": "U.S. 10-year Treasury yield",
-   "latest_observation_date": "2026-12-08",
-   "one_month_change_pp": 0.14999999999999947,
+   "latest_observation_date": "2026-12-09",
+   "one_month_change_pp": 0.040000000000000036,
    "source": "U.S. Treasury par yield curve",
    "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
    "unit": "% p.a.",
-   "value": 5.01
+   "value": 4.92
   },
   "us_2_year_treasury": {
-   "five_business_day_change_pp": -0.009999999999999787,
+   "five_business_day_change_pp": -0.08000000000000007,
    "frequency": "daily",
    "label": "U.S. 2-year Treasury yield",
-   "latest_observation_date": "2026-12-08",
-   "one_month_change_pp": 0.3200000000000003,
+   "latest_observation_date": "2026-12-09",
+   "one_month_change_pp": 0.22000000000000064,
    "source": "U.S. Treasury par yield curve",
    "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
    "unit": "% p.a.",
-   "value": 4.83
+   "value": 4.78
   },
   "us_2s10s": {
    "frequency": "daily",
    "label": "U.S. 2s10s slope (10-year minus 2-year)",
-   "latest_observation_date": "2026-12-08",
+   "latest_observation_date": "2026-12-09",
    "source": "U.S. Treasury par yield curve",
    "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
    "unit": "percentage points",
-   "value": 0.17999999999999972
+   "value": 0.13999999999999968
   }
  },
- "updated_at": "2026-12-09T06:47:44Z"
+ "updated_at": "2026-12-10T10:27:10Z"
 }
