@@ -26,9 +26,9 @@ from src.page import GITHUB
 from src.thesis import fill, placeholders
 from src.copom import copom_values
 from src.fiscal import fiscal_values
-from src.fiscal_content import TEXT as NOTE_TEXT
 from src.runoff import runoff_values
-from src.runoff_content import TEXT as UPDATE_TEXT
+from src.yearend import yearend_values
+from src.yearend_content import TEXT as NOTE_TEXT
 
 INK = colors.HexColor("#102431")
 INK_2 = colors.HexColor("#3A5260")
@@ -352,11 +352,13 @@ def markdown_brief(thesis: dict[str, Any]) -> str:
 
 def _note_values(thesis: dict[str, Any], lang: str) -> dict[str, str]:
     values = placeholders(thesis, lang)
+    if thesis.get('runoff_update'):
+        values.update(runoff_values(thesis['runoff_update'], lang))
     if thesis.get('earlier_update'):
-        values.update(runoff_values(thesis['earlier_update'], lang))
+        values.update(copom_values(thesis['earlier_update'], lang))
     if thesis.get('previous_update'):
-        values.update(copom_values(thesis['previous_update'], lang))
-    values.update(fiscal_values(thesis['current_update'], lang))
+        values.update(fiscal_values(thesis['previous_update'], lang))
+    values.update(yearend_values(thesis['current_update'], lang))
     return values
 
 
@@ -365,13 +367,13 @@ def render_current_pdf(thesis: dict[str, Any], output: Path | str, lang: str = "
     report, n = thesis['current_update'], NOTE_TEXT[lang]
     values = _note_values(thesis, lang)
     styles = _styles()
-    styles['body'].fontSize, styles['body'].leading = 7.8, 10.3
-    styles['body'].spaceAfter = 3
-    styles['cell'].fontSize, styles['cell'].leading = 7.2, 9.2
-    styles['h2'].spaceBefore, styles['h2'].spaceAfter, styles['h2'].fontSize, styles['h2'].leading = 6, 2, 10, 12.4
-    styles['lead'].fontSize, styles['lead'].leading = 10.2, 13.2
-    styles['small'].fontSize, styles['small'].leading = 6.8, 8.6
-    styles['title'].fontSize, styles['title'].leading = 17, 20.5
+    styles['body'].fontSize, styles['body'].leading = 7.6, 9.9
+    styles['body'].spaceAfter = 2.5
+    styles['cell'].fontSize, styles['cell'].leading = 7.0, 8.9
+    styles['h2'].spaceBefore, styles['h2'].spaceAfter, styles['h2'].fontSize, styles['h2'].leading = 5.5, 2, 9.8, 12.0
+    styles['lead'].fontSize, styles['lead'].leading = 10.0, 12.8
+    styles['small'].fontSize, styles['small'].leading = 6.6, 8.3
+    styles['title'].fontSize, styles['title'].leading = 16.5, 19.8
 
     def s(text):
         return _pdf_text(fill(text, values, lang))
@@ -380,7 +382,7 @@ def render_current_pdf(thesis: dict[str, Any], output: Path | str, lang: str = "
         return Paragraph(s(text), styles[style])
 
     def heading(key):
-        return [CondPageBreak(60), p(n[key], 'h2')]
+        return [CondPageBreak(55), p(n[key], 'h2')]
 
     def table(headers, rows, widths, numeric_from=99):
         data = [[p(h, 'label') for h in headers]] + [[p(cell, 'cell') for cell in row] for row in rows]
@@ -388,8 +390,8 @@ def render_current_pdf(thesis: dict[str, Any], output: Path | str, lang: str = "
         result.setStyle(TableStyle([
             ('VALIGN', (0, 0), (-1, -1), 'TOP'),
             ('BACKGROUND', (0, 0), (-1, 0), PANEL),
-            ('LEFTPADDING', (0, 0), (-1, -1), 5), ('RIGHTPADDING', (0, 0), (-1, -1), 7),
-            ('TOPPADDING', (0, 0), (-1, -1), 2.5), ('BOTTOMPADDING', (0, 0), (-1, -1), 2.5),
+            ('LEFTPADDING', (0, 0), (-1, -1), 5), ('RIGHTPADDING', (0, 0), (-1, -1), 6),
+            ('TOPPADDING', (0, 0), (-1, -1), 2.2), ('BOTTOMPADDING', (0, 0), (-1, -1), 2.2),
             ('LINEBELOW', (0, 0), (-1, -1), 0.4, LINE),
         ]))
         return result
@@ -398,14 +400,14 @@ def render_current_pdf(thesis: dict[str, Any], output: Path | str, lang: str = "
                    + [[p(term, 'cell'), p(value, 'cell')] for term, value in n['ticket']], colWidths=[WIDTH * .22, WIDTH * .78])
     ticket.setStyle(TableStyle([
         ('SPAN', (0, 0), (1, 0)), ('BACKGROUND', (0, 0), (-1, -1), TEAL_TINT), ('VALIGN', (0, 0), (-1, -1), 'TOP'),
-        ('LEFTPADDING', (0, 0), (-1, -1), 9), ('RIGHTPADDING', (0, 0), (-1, -1), 9),
-        ('TOPPADDING', (0, 0), (-1, -1), 2.5), ('BOTTOMPADDING', (0, 0), (-1, -1), 2.5),
-        ('TOPPADDING', (0, 0), (-1, 0), 7), ('BOTTOMPADDING', (0, -1), (-1, -1), 7),
+        ('LEFTPADDING', (0, 0), (-1, -1), 8), ('RIGHTPADDING', (0, 0), (-1, -1), 8),
+        ('TOPPADDING', (0, 0), (-1, -1), 2.0), ('BOTTOMPADDING', (0, 0), (-1, -1), 2.0),
+        ('TOPPADDING', (0, 0), (-1, 0), 6), ('BOTTOMPADDING', (0, -1), (-1, -1), 6),
     ]))
     points = Table([[Paragraph(f'<b>{s(title)}</b><br/>{s(body)}', styles['cell']) for title, body in n['q3_points']]],
                    colWidths=[WIDTH / 3] * 3, hAlign='LEFT')
-    points.setStyle(TableStyle([('VALIGN', (0, 0), (-1, -1), 'TOP'), ('LEFTPADDING', (0, 0), (0, 0), 0), ('RIGHTPADDING', (0, 0), (-1, -1), 8),
-                                ('TOPPADDING', (0, 0), (-1, -1), 1), ('BOTTOMPADDING', (0, 0), (-1, -1), 2)]))
+    points.setStyle(TableStyle([('VALIGN', (0, 0), (-1, -1), 'TOP'), ('LEFTPADDING', (0, 0), (0, 0), 0), ('RIGHTPADDING', (0, 0), (-1, -1), 7),
+                                ('TOPPADDING', (0, 0), (-1, -1), 1), ('BOTTOMPADDING', (0, 0), (-1, -1), 1.5)]))
     status = {key: value for key, value in n['rule_status'].items()}
     conditions = [[condition, status[state], evidence] for condition, state, evidence in n['rule_rows']]
     calls = [[said, happened, n['verdicts'][verdict]] for said, happened, verdict in n['review_rows']]
@@ -414,23 +416,23 @@ def render_current_pdf(thesis: dict[str, Any], output: Path | str, lang: str = "
     story = [p('Brazil Macro · Romeo Mugnier de Almeida · EPFL', 'eyebrow'),
              p(n['title'], 'title'), p(n['dated'], 'subtitle'),
              p(n['headline'], 'lead'), p(n['summary']),
-             Spacer(1, 3), ticket, Spacer(1, 2),
+             Spacer(1, 2), ticket, Spacer(1, 2),
              *heading('q1_title'), p(n['q1']),
-             table(n['moves_head'], n['moves_rows'], [WIDTH * .37, *([WIDTH * .21] * 3)]),
+             table(n['moves_head'], n['moves_rows'], [WIDTH * .35, *([WIDTH * .216] * 3)]),
              p(n['moves_note'], 'small'),
              *heading('q2_title'), p(n['q2']), p(n['q2b']),
              *heading('q3_title'), points,
-             CondPageBreak(170), *heading('q4_title'), p(n['q4']),
-             table(n['rule_head'], conditions, [WIDTH * .27, WIDTH * .1, WIDTH * .63]),
-             Spacer(1, 3), p(n['q4b']),
+             CondPageBreak(110), *heading('q4_title'), p(n['q4']),
+             table(n['rule_head'], conditions, [WIDTH * .28, WIDTH * .10, WIDTH * .62]),
+             Spacer(1, 2), p(n['q4b']),
              *heading('q5_title'), p(n['q5_size']), p(n['q5_why']),
              table(n['payoff_head'], n['payoff_rows'], [WIDTH * .46, WIDTH * .14, WIDTH * .22, WIDTH * .18]),
              p(n['payoff_note'], 'small'),
              *heading('q6_title'), Paragraph(bullets, styles['body']), Paragraph(dates, styles['body']),
-             *heading('q7_title'), p(n['q7_oil']),
+             *heading('q7_title'), p(n['q7_fx']), p(n['q7_oil']),
              *heading('q8_title'),
-             table(n['review_head'], calls, [WIDTH * .36, WIDTH * .52, WIDTH * .12]),
-             Spacer(1, 3), Paragraph(f"<b>{_pdf_text(n['lesson_label'])}.</b> {s(n['lesson'])}", styles['body'])]
+             table(n['review_head'], calls, [WIDTH * .35, WIDTH * .53, WIDTH * .12]),
+             Spacer(1, 2), Paragraph(f"<b>{_pdf_text(n['lesson_label'])}.</b> {s(n['lesson'])}", styles['body'])]
     # Outlet names only: the full headlines are listed on the website and in the saved report.
     # One link per outlet, so the list stays on the second page.
     outlets = {}
@@ -445,9 +447,13 @@ def render_current_pdf(thesis: dict[str, Any], output: Path | str, lang: str = "
         canvas.setStrokeColor(TEAL)
         canvas.setLineWidth(1.6)
         canvas.line(MARGIN, A4[1] - 30, A4[0] - MARGIN, A4[1] - 30)
-        canvas.setFont('Sans', 6.6)
+        footer_text = fill(n['pdf_footer'], values, lang).replace('\u202f', ' ').replace('\xa0', ' ')
+        size = 6.2
+        while size > 5.0 and pdfmetrics.stringWidth(footer_text, 'Sans', size) > WIDTH:
+            size -= 0.2
+        canvas.setFont('Sans', size)
         canvas.setFillColor(MUTED)
-        canvas.drawString(MARGIN, 24, fill(n['pdf_footer'], values, lang).replace(' ', ' '))
+        canvas.drawString(MARGIN, 24, footer_text)
         canvas.drawRightString(A4[0] - MARGIN, 12, str(doc.page))
         canvas.restoreState()
 

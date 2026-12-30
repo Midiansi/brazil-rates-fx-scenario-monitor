@@ -42,7 +42,7 @@ def runoff():
 
 @pytest.fixture
 def report(thesis):
-    return thesis['previous_update']
+    return thesis['earlier_update']
 
 
 @pytest.fixture
@@ -175,13 +175,13 @@ def test_note_copy_has_no_em_dashes():
 
 @pytest.mark.parametrize('lang', ['en', 'pt', 'fr'])
 def test_the_note_stays_on_the_page_under_the_scorecard(thesis, inputs, risk_report, lang):
-    blocks = render(lang, thesis, inputs, date(2026, 12, 5), 'quant', risk_report)
+    blocks = render(lang, thesis, inputs, date(2026, 12, 30), 'quant', risk_report)
     page = ''.join(blocks.values())
     text = unescape(re.sub(r'<[^>]+>', ' ', page))
     assert not re.search(r'\{[a-z_0-9]+\}', text)
     assert 'datetime="2026-11-05"' not in blocks['hero']
-    note = page[page.index('class="previous-note"'):page.index('class="previous-note earlier-note"')]
-    assert page.index('id="scorecard"') < page.index('class="previous-note"') < page.index('id="lab"')
+    note = page[page.index('class="previous-note earlier-note"'):page.index('class="previous-note runoff-note"')]
+    assert page.index('id="scorecard"') < page.index('class="previous-note earlier-note"') < page.index('id="lab"')
     assert ('14.39' if lang == 'en' else '14,39') in note and ('14.00' if lang == 'en' else '14,00') in note
     assert fill(TEXT[lang]['q4_title'], {}, lang) in unescape(note)
     for said, _, _ in TEXT[lang]['review_rows']:  # its scored calls stay in the track record

@@ -44,6 +44,8 @@ def load_thesis(path: Path | None = None) -> dict[str, Any]:
     thesis["previous_update"] = read_json(ROOT / previous_file) if isinstance(previous_file, str) else {}
     earlier_file = thesis.get("earlier_update_file")
     thesis["earlier_update"] = read_json(ROOT / earlier_file) if isinstance(earlier_file, str) else {}
+    runoff_file = thesis.get("runoff_update_file")
+    thesis["runoff_update"] = read_json(ROOT / runoff_file) if isinstance(runoff_file, str) else {}
     return thesis
 
 

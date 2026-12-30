@@ -8,28 +8,28 @@ Educational research, not investment advice. Paper only: no real positions and n
 
 ![First screen of the site: the current call and the paper trade](assets/dashboard.jpg)
 
-## Current call (5 December 2026, before the Copom)
+## Current call (30 December 2026, year-end)
 
-**I was right that rates were too high, and my own rule kept me out of the fall. No trade before the 9 December Copom.** Market data through 4 December.
+**The 2027 rate premium is gone. Measured meeting by meeting, January 2028 DI sits flat to economists. No trade going into 2027.** Market data through 29 December.
 
-| | 4 Nov, last note | 27 Nov, Trabuco named | 4 Dec |
+| | 4 Dec, last note | 9 Dec, Copom / expiry | 29 Dec |
 | --- | ---: | ---: | ---: |
-| USD/BRL, official PTAX | 5.4775 | 5.5427 | 5.6931 |
-| January 2028 DI rate (press-reported) | 14.39% | 13.67% (settlement) | 13.76% |
-| 2-year rate, official ANBIMA curve | 14.83% | 13.72% | 13.90% |
+| USD/BRL, official PTAX | 5.6931 | 5.6850 | 5.6794 |
+| January 2028 DI rate (press-reported) | 13.76% | 13.744% (settlement) | 13.42% |
+| January 2029 DI rate (press-reported) | 13.84% (settlement) | 13.852% (settlement) | 13.29% |
+| 2-year / 5-year / 10-year real (ANBIMA) | 13.90% / 14.56% / 7.41% | — | 13.36% / 13.86% / 7.40% |
 
-- **What happened:** the budget law (PLP 299/2026) passed on 23 November and was signed on 24 November. It *allows* the government to freeze spending to reach the centre of the 2027 target (R$73.2 bn); it does not require it. Rates fell on 27 November when Luiz Carlos Trabuco was confirmed as finance minister from 2027: January 2028 settled 51 bp lower, and nearly every DI contract hit B3's daily limit.
-- **What is priced:** January 2028 at 13.76% now needs only about 15 bp of hikes by mid-2027, against about 100 on 4 November. Economists moved up (Focus end-2027 Selic 13.00%, from 12.50%). The gap is 0.46 pp, from 1.4 pp: two-thirds closed in the market, one-third in the survey.
-- **The rule:** the 5 November trigger was a bill that makes the centre of the target binding, with entry at 14.00% or above. The law did not bind the centre, and the rate has been below the floor since the nomination. The plan was never entered and expires on 9 December as written.
-- **What waiting cost:** 63 bp from 4 November, about R$65,000 at the plan's size. Entering on the law would have made about R$52,000; entering after the news, below the floor, is down about R$8,000.
-- **Why no trade now:** the gap is under the plan's own 0.5 pp exit, the second fiscal package (about R$70 to 80 bn) is not filed, and the real at 5.69 is 9.5% weaker than the Copom's R$5.20 assumption.
-- **Scorecard:** 14 dated calls checked: 6 confirmed, 6 partly right, 2 missed. Paper trades entered: none yet.
+- **What happened:** on 9 December the Copom held unanimously (7–0) at 13.75%, raised its 2027 IPCA forecast to 5.1% on weaker FX (R$5.70 vs R$5.20), yet dropped its positive output-gap line; hours later the Fed hiked 25 bp to 4.00%–4.25% and lifted its 2027 dot to 4.6%. Congress enacted the second fiscal package in one week — EC 143 (1.8% real spending cap trigger, state/municipal caps stripped), Lei 15.588 (revenue law), and LOA 2027 (R$43.8 bn, 0.3% of GDP effective primary surplus before R$64.7 bn in legal exclusions) — while Trabuco named fiscal hawks Felipe Salto (Treasury) and Samuel Pessôa (SPE) ahead of the 5 January inauguration. Activity cracked (Q3 GDP −0.4%, Nov Caged −12,751, delinquency 6.8%, 2027 Focus GDP 0.6%), while IPCA-15 reached 5.08% (underlying services 5.59%), unemployment hit 5.0%, and gross debt reached 83.6% of GDP with the Treasury projecting 92.1% in 2031.
+- **What is priced (meeting-by-meeting decomposition):** joining Focus year-end Selic medians linearly now creates a **27 bp downward bias** (13.15% straight-line vs 13.42% compounded across Brazil's official 2027 Copom calendar, where Focus expects four holds through June then four 25 bp cuts Aug–Dec). Against the true step path, DI January 2028 (13.42%) carries **0 bp** of risk premium (down from +31 bp on 4 December). All remaining premium sits in **2028**: DI January 2029 (13.29%, inverted −13 bp under Jan 2028) implies a **13.16%** 2028 forward CDI (13.26% Selic-eq) vs **11.96%** (12.06%) in Focus — a **+120 bp** gap solely in 2028, while 10-year real yields barely moved (7.41% to 7.40%).
+- **Why no trade now:** stabilizing 83.6% gross debt at 7.34% 5-year real yields and 0.6% 2027 growth requires a **+5.6% of GDP** primary surplus (+4.4% at 2% long-run growth; +2.9% even at 5.5% real) vs 0.3% in LOA and −0.2% in Focus. Receiving Jan 2029 bleeds −5 bp/quarter of negative carry into January IPCA and a hiking Fed; paying Jan 2028 earns +10 bp/quarter (carry + roll-up, entry-DV01 basis) yet caps full-year hold upside at **+23 bp (+R$26,000)** against **−91 bp (−R$104,000)** in a recession.
+- **Audit of 5 December & 5 November:** the 5 November plan expired unentered on 9 December (DI1F28 peaked at 13.93% intraday on 8 Dec, settled 13.744% on 9 Dec; missed 65 bp / R$67,000 to expiry and 97 bp / R$97,000 to 29 Dec). Applying the calibration lesson, Q1 2027 entries start at **half size (R$500/bp)** and scale to **R$1,000/bp** on confirmation: receive **DI1F29 at 14.00%+** (Copom hold) or pay **DI1F28 at 13.00% or below** (sticky IPCA >4.5%, unemployment <5.5%). Mandatory review: **28 January 2027**.
+- **Scorecard:** 17 dated calls checked: 7 confirmed, 7 partly right, 3 missed. Paper trades entered: none yet.
 
-The note is on the homepage in English, Portuguese and French and as **two-page printable briefs** in `outputs/`. Its [frozen inputs](research/thesis_snapshot_2026-12-05.json) are the official snapshot committed at `197bd9f` plus official ANBIMA curves and labelled press figures; [the saved publication](research/fiscal_2026-12-05.json) reproduces offline with `python scripts/build_fiscal.py`. [The method note](research/fiscal_method.md) records the rule test, the cost of waiting and the re-entry conditions.
+The note is on the homepage in English, Portuguese and French and as **two-page printable briefs** in `outputs/`. Its [frozen inputs](research/thesis_snapshot_2026-12-30.json) combine the refreshed official snapshot of 30 December with official ANBIMA curves (21–29 December), official BCB meeting-by-meeting Focus surveys, Copom 283 / FOMC primary documents and labelled press figures; [the saved publication](research/yearend_2026-12-30.json) reproduces offline with `python scripts/build_yearend.py`. [The method note](research/yearend_method.md) records the meeting-by-meeting compounding model, debt arithmetic, carry/roll conventions, audit and Q1 triggers.
 
 ## Earlier notes
 
-The [5 November note](research/copom_2026-11-05.json), after the Copom, stays on the page under the scorecard and reproduces with `python scripts/build_copom.py` ([method](research/copom_method.md), briefs under `outputs/archive/2026-11-05/`). So does the [27 October note](research/runoff_2026-10-27.json), after the runoff (`python scripts/build_runoff.py`, [method](research/runoff_method.md), briefs under `outputs/archive/2026-10-27/`). The [16 October note](research/update_2026-10-16.json) reproduces with `python scripts/build_update.py` ([method](research/update_method.md), briefs under `outputs/archive/2026-10-16/`). The original [6 October thesis](research/thesis_2026-10-06.json), its inputs, the election and commodity study and the 7 October risk diagnostic are unchanged; the closed long-real idea sits in the page's archive, and its briefs are under `outputs/archive/2026-10-06/`. `research/thesis.json` retains that historical context and points to the current publication through `current_update_file`.
+The [5 December note](research/fiscal_2026-12-05.json), before the Copom, stays on the page under the scorecard and reproduces with `python scripts/build_fiscal.py` ([method](research/fiscal_method.md), briefs under `outputs/archive/2026-12-05/`). The [5 November note](research/copom_2026-11-05.json) (`python scripts/build_copom.py`, [method](research/copom_method.md), `outputs/archive/2026-11-05/`) and [27 October note](research/runoff_2026-10-27.json) (`python scripts/build_runoff.py`, [method](research/runoff_method.md), `outputs/archive/2026-10-27/`) also stay under the scorecard. The [16 October note](research/update_2026-10-16.json) reproduces with `python scripts/build_update.py` ([method](research/update_method.md), `outputs/archive/2026-10-16/`). The original [6 October thesis](research/thesis_2026-10-06.json), its inputs, the election and commodity study and the 7 October risk diagnostic are unchanged; the closed long-real idea sits in the page's archive (`outputs/archive/2026-10-06/`). `research/thesis.json` retains that historical context and points to the active and archived notes through `current_update_file`, `previous_update_file`, `earlier_update_file` and `runoff_update_file`.
 
 ## Risk lab and model diagnostic (7 October 2026)
 
@@ -59,7 +59,7 @@ Run `python scripts/build_risk.py` offline to reproduce [the risk summary](resea
 GitHub Actions (weekdays, 22:17 UTC)                      Streamlit Community Cloud
 scripts/refresh_market_data.py                            app.py
   ├─ BCB: PTAX, Selic (SGS 432), Focus survey               reads research/thesis.json      (historical study + current publication pointer)
-  ├─ New York Fed → Fed target range  (FRED fallback)       reads research/fiscal_*.json    (current dated decision)
+  ├─ New York Fed → Fed target range  (FRED fallback)       reads research/yearend_*.json   (current dated decision)
   ├─ ...                                                    reads research/study_*.json     (the quantitative study)
   ├─ ...                                                    reads research/risk_*.json      (frozen risk diagnostic)
   ├─ ...                                                    reads research/live_snapshot.json (refreshed data)
@@ -74,7 +74,7 @@ scripts/check_freshness.py   ──▶ run fails (owner notified) if key figures
 - **Visitors never trigger a data request.** The page reads local thesis, study, risk and refreshed-data files plus pre-generated PDFs. HTML is cached per language, lens and data version; scenario changes run local calculations only.
 - **One failed feed never blanks or freezes the others.** Each source keeps its last good value, original date and an error message in `refresh.sources`; the page flags delayed or stale values instead of hiding them.
 - **Honest refresh claims.** The page states when the job last ran and how many sources updated. Until 24 September 2026 the job reported success while every FRED request timed out on GitHub's runners, and the all-or-nothing build also discarded valid BCB data; the page kept showing 13 September figures. Sources are now independent, U.S. data has official fallbacks, and staleness turns the run red.
-- **The thesis is never rewritten by the updater.** Current prose lives in `src/fiscal_content.py` (EN/PT/FR), with numbers from `research/fiscal_2026-12-05.json`; the 5 November note keeps its own in `src/copom_content.py`. The earlier research prose lives in `src/content.py` (EN/PT/FR); thesis figures come from `research/thesis.json` and the quantitative study `research/study_2026-10-06.json`, built offline by `src/study.py` from frozen inputs (`research/thesis_snapshot_2026-10-06.json`, `research/study_inputs_2026-10-06.json`). The new risk diagnostic uses that same saved study input and is built separately by `scripts/build_risk.py`; it does not change the existing macro study or receive live updates. Homepage and lab copy lives in `src/lab_content.py`. The scheduled updater only refreshes market data; the page mechanically checks the pre-committed rules against new PTAX closes, including reversal of the first-Monday move.
+- **The thesis is never rewritten by the updater.** Current prose lives in `src/yearend_content.py` (EN/PT/FR), with numbers from `research/yearend_2026-12-30.json`; earlier notes keep their own modules (`src/fiscal_content.py`, `src/copom_content.py`, `src/runoff_content.py`). The earlier research prose lives in `src/content.py` (EN/PT/FR); thesis figures come from `research/thesis.json` and the quantitative study `research/study_2026-10-06.json`, built offline by `src/study.py` from frozen inputs (`research/thesis_snapshot_2026-10-06.json`, `research/study_inputs_2026-10-06.json`). The risk diagnostic uses that same saved study input and is built separately by `scripts/build_risk.py`; it does not change the existing macro study or receive live updates. Homepage and lab copy lives in `src/lab_content.py`. The scheduled updater only refreshes market data; the page mechanically checks the pre-committed rules against new PTAX closes, including reversal of the first-Monday move.
 
 ## Run locally
 
@@ -94,7 +94,8 @@ python -m pytest -q                                   # mathematical, data, rend
 python scripts/refresh_market_data.py                 # fetch official data (network)
 python scripts/check_freshness.py                     # exit 1 if key data is stale
 python scripts/collect_study_inputs.py               # fetch the study's raw inputs (network): PTAX since 2002, ANBIMA curves, IMF monthly prices, UN Comtrade
-python scripts/build_fiscal.py                        # reproduce the current (5 December) note from frozen inputs
+python scripts/build_yearend.py                       # reproduce the current (30 December) year-end note from frozen inputs
+python scripts/build_fiscal.py                        # reproduce the archived 5 December note
 python scripts/build_copom.py                         # reproduce the archived 5 November note
 python scripts/build_runoff.py                        # reproduce the archived 27 October note
 python scripts/build_update.py                        # reproduce the archived 16 October report
@@ -122,7 +123,7 @@ Each publication owns its input cutoff, saved report, prose and decision. A foll
 For the current publication:
 
 1. Preserve the earlier publications and their frozen files; move the current briefs to `outputs/archive/<date>/`. Freeze the refreshed snapshot separately, recording the date of each feed. Prefer official downloads (e.g. a dated ANBIMA CSV with its request parameters); label any press-reported figure and keep its source. Do not substitute the latest monthly commodity observation for a current daily price.
-2. Write the calculations and EN/PT/FR prose for the new note (currently `src/fiscal.py` and `src/fiscal_content.py`), then run its builder (`python scripts/build_fiscal.py`). Keep the order of the note: what happened, what is priced, why it looks wrong, why I am or am not in, the trade, what would prove me wrong, what I got wrong. Add the previous note's calls to the scorecard with a verdict. Keep calculations independent of the live snapshot. The report records the files it reviews; `current_update_file` selects the active note, and `previous_update_file` and `earlier_update_file` the two notes kept under the scorecard.
+2. Write the calculations and EN/PT/FR prose for the new note (currently `src/yearend.py` and `src/yearend_content.py`), then run its builder (`python scripts/build_yearend.py`). Keep the order of the note: what happened, what is priced, why it looks wrong, why I am or am not in, the trade, what would prove me wrong, what I got wrong. Add the previous note's calls to the scorecard with a verdict. Keep calculations independent of the live snapshot. The report records the files it reviews; `current_update_file` selects the active note, while `previous_update_file`, `earlier_update_file` and `runoff_update_file` keep earlier notes under the scorecard.
 3. Run `python scripts/generate_market_brief.py`, inspect the PDFs, then run `python -m pytest -q`. The tests check independent numerical calculations, common-date oil/FX conversion, the unchanged historical study, language consistency, current-date rendering and committed PDF reproducibility.
 
 The original study rebuild remains available through `scripts/build_study.py`. The 7 October risk diagnostic is frozen; any later risk publication must retain this version and document its own cutoff and evaluation choices.
@@ -140,8 +141,9 @@ Risk tests independently verify the exact BRL loss convention, Normal tail integ
 - `src/study.py` — the quantitative study (pure standard library): event study, volatility, curve, commodity basket, rule geometry.
 - `src/risk.py` — retrospective risk-model evaluation and deterministic scenario arithmetic (pure standard library).
 - `src/lab.py`, `src/lab_content.py` — interactive scenario controls, CSV exports, and localized homepage/lab copy.
-- `src/fiscal.py`, `src/fiscal_content.py` — current (5 December) publication calculations and EN/PT/FR prose.
-- `scripts/build_fiscal.py`, `research/fiscal_2026-12-05.json`, `research/thesis_snapshot_2026-12-05.json`, `research/fiscal_method.md` — offline builder, saved report, frozen inputs and method note.
+- `src/yearend.py`, `src/yearend_content.py` — current (30 December) year-end publication calculations and EN/PT/FR prose.
+- `scripts/build_yearend.py`, `research/yearend_2026-12-30.json`, `research/thesis_snapshot_2026-12-30.json`, `research/yearend_method.md` — offline builder, saved report, frozen inputs and method note.
+- `src/fiscal.py`, `src/fiscal_content.py`, `scripts/build_fiscal.py`, `research/fiscal_2026-12-05.json`, `research/thesis_snapshot_2026-12-05.json`, `research/fiscal_method.md` — the archived 5 December publication.
 - `src/copom.py`, `src/copom_content.py`, `scripts/build_copom.py`, `research/copom_2026-11-05.json`, `research/thesis_snapshot_2026-11-05.json`, `research/copom_method.md` — the archived 5 November publication.
 - `src/runoff.py`, `src/runoff_content.py`, `scripts/build_runoff.py`, `research/runoff_2026-10-27.json`, `research/thesis_snapshot_2026-10-27.json`, `research/runoff_method.md` — the archived 27 October publication.
 - `src/update.py`, `scripts/build_update.py`, `research/update_2026-10-16.json`, `research/thesis_snapshot_2026-10-16.json` — the archived 16 October publication, still reproducible.
@@ -159,7 +161,9 @@ Risk tests independently verify the exact BRL loss convention, Normal tail integ
 
 ## Limits
 
-The 5 November note's DI rates, Ibovespa, front-month Brent and surveys are press-reported and labelled as such. The hikes-priced figure assumes one path shape, and forward rates and breakevens contain premia, so neither is a forecast. Its trade plan is paper only: it ignores costs, margin, liquidity and execution, and nothing has been entered.
+The 30 December note's DI futures quotes, LOA exclusions, economic team details and B3 equity flows are press-reported and labelled with source links. ANBIMA's Svensson ETTJ curve smooths front-end Copom kinks and omits the 2,520-business-day fixed vertex in late December (the Risk Lab falls back to its 13.0% default only for the 10-year tenor while using 29 December ANBIMA rates for 0.5y–5y). The 2028 Copom meeting calendar is approximate until BCB publishes it in June 2027 (±7 days shifts the 2028 forward gap by ±3.5 bp). Expiry P&L reports terminal reais at maturity and ignores margin, brokerage, bid-ask spreads and interim mark-to-market path risk; debt-stabilizing primary balance uses marginal market real yields rather than average effective debt servicing cost. Everything is paper only: no positions opened and no performance claimed.
+
+The 5 December and 5 November notes' DI rates, Ibovespa, front-month Brent and surveys are press-reported and labelled as such. The hikes-priced figure assumes one path shape, and forward rates and breakevens contain premia, so neither is a forecast.
 
 PTAX is a daily reference rate, not an executable price. The paper-trade monitor checks conditions; it does not reconstruct fills, costs, carry, position sizing or realised strategy P&L, and no full trading strategy is back-tested. The lab lets visitors change face values, receipts and hedge fractions to explore exposure; these are hypothetical scenarios, not sizing recommendations or implemented trades. Its zero-coupon bond is not a DI future, policy rates are not executable funding quotes, and producer revenue conversion is not profit or a fixed-notional derivative payoff. Basis, collateral, production costs and execution costs are omitted.
 

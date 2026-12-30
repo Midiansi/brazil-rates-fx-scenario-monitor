@@ -86,6 +86,18 @@ def test_builders_create_the_production_schema() -> None:
     assert brent["latest"] == 110.0 and brent_history
 
 
+def test_focus_uses_latest_window_date_after_final_copom() -> None:
+    """After the year's last Copom meeting, current-year Selic freezes while next-year medians keep updating."""
+
+    frame = focus_frame("Selic", 13.75)
+    # Drop the last five observations for 2026 only, mimicking BCB Focus after the December Copom.
+    cutoff = frame["Date"].sort_values().unique()[-6]
+    trimmed = frame.loc[~((frame["Reference year"] == 2026) & (frame["Date"] > cutoff))].copy()
+    focus = build_focus(trimmed, "Selic", AS_OF)
+    assert focus["latest_observation_date"] == "2026-09-18"
+    assert focus["values_by_reference_year"]["2026"] == pytest.approx(trimmed.loc[trimmed["Reference year"] == 2026, "Median"].iloc[-1])
+
+
 def test_full_refresh_records_every_source() -> None:
     payload = refresh_payload({}, AS_OF, NOW, plan())
     assert payload["refresh"]["sources_ok"] == payload["refresh"]["sources_total"] == 11

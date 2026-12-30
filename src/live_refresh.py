@@ -83,9 +83,10 @@ def build_focus(frame: pd.DataFrame, indicator: str, as_of: date) -> dict[str, A
               "Câmbio": ("Focus year-end USD/BRL median", "BRL per USD")}
     label, unit = labels[indicator]
     change = row["1-month change (pp)"]
+    latest_date = window["Latest observation"].max() if not window.empty else row["Latest observation"]
     return {
         "label": label, "unit": unit, "frequency": "weekly",
-        "latest_observation_date": _iso_day(row["Latest observation"]),
+        "latest_observation_date": _iso_day(latest_date),
         "selected_reference_year": as_of.year,
         "selected_value": _number(row["Median (%)"]),
         "selected_1_month_change_pp": _number(change) if change is not None and pd.notna(change) else 0.0,

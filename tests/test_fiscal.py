@@ -16,6 +16,7 @@ from src.fiscal import build_fiscal, fiscal_values, mark
 from src.fiscal_content import TEXT
 from src.page import render
 from src.pdf_brief import render_pdf
+from src.thesis import fill
 
 from conftest import ROOT
 
@@ -38,7 +39,7 @@ def copom():
 
 @pytest.fixture
 def report(thesis):
-    return thesis['current_update']
+    return thesis['previous_update']
 
 
 @pytest.fixture
@@ -189,58 +190,16 @@ def test_note_copy_has_no_em_dashes():
 
 
 @pytest.mark.parametrize('lang', ['en', 'pt', 'fr'])
-def test_the_first_screen_states_the_call_and_the_rule(thesis, inputs, risk_report, lang):
-    blocks = render(lang, thesis, inputs, TODAY, 'quant', risk_report)
+def test_the_note_stays_on_the_page_under_the_scorecard(thesis, inputs, risk_report, lang):
+    blocks = render(lang, thesis, inputs, date(2026, 12, 30), 'quant', risk_report)
     page = ''.join(blocks.values())
     text = unescape(re.sub(r'<[^>]+>', ' ', page))
     assert not re.search(r'\{[a-z_0-9]+\}', text)
-    hero = unescape(blocks['hero'])
-    assert 'datetime="2026-12-05"' in hero
-    assert ('13.76' if lang == 'en' else '13,76') in hero and ('14.00' if lang == 'en' else '14,00') in hero
-    assert TEXT[lang]['status'] in hero and TEXT[lang]['ticket_label'] in hero
-    assert list(blocks).index('chart_pricing') < list(blocks).index('update')
-    assert page.index('id="view"') < page.index('id="update"') < page.index('id="scorecard"') < page.index('id="lab"') < page.index('id="quant"') < page.index('id="archive"')
-    # Both earlier notes stay, newest first.
-    assert page.index('id="scorecard"') < page.index('class="previous-note"') < page.index('class="previous-note earlier-note"') < page.index('id="lab"')
+    assert 'datetime="2026-12-05"' not in blocks['hero']
+    note = page[page.index('class="previous-note"'):page.index('class="previous-note earlier-note"')]
+    assert page.index('id="scorecard"') < page.index('class="previous-note"') < page.index('id="lab"')
+    assert ('13.76' if lang == 'en' else '13,76') in note and ('14.00' if lang == 'en' else '14,00') in note
+    assert fill(TEXT[lang]['q4_title'], {}, lang) in unescape(note)
+    for said, _, _ in TEXT[lang]['review_rows']:  # its scored calls stay in the track record
+        assert unescape(re.sub(r'\{[a-z_0-9]+\}', '', said)).split(':')[0] in text
 
-
-def test_track_record_counts_every_scored_call(thesis, inputs, risk_report):
-    proof = render('en', thesis, inputs, TODAY, 'quant', risk_report)['proof']
-    assert '14 dated calls checked so far.' in unescape(re.sub(r'<[^>]+>', ' ', proof))
-    numbers = re.findall(r'<dt>([^<]+)</dt><dd>(\d+)</dd>', proof)
-    assert numbers == [('Confirmed', '6'), ('Partly right', '6'), ('Missed', '2'), ('Paper trades entered', '0')]
-
-
-def test_every_cv_claim_stays_on_the_page(thesis, inputs, risk_report):
-    """Recruiters check the CV against the site, so these figures must stay visible and reachable."""
-
-    page = ''.join(render('en', thesis, inputs, TODAY, 'quant', risk_report).values())
-    text = unescape(re.sub(r'<[^>]+>', ' ', page))
-    for claim in ('2,700', '2.3%', '1.3%', 'Kupiec', '−4.55%', '8.1σ', '61%', '28%', '11 official data feeds', 'six commodities', 'Seven first-round elections'):
-        assert claim in text, claim
-    for section in ('update', 'scorecard', 'lab', 'risk', 'quant', 'commodities', 'archive', 'methods'):
-        assert f'id="{section}"' in page, section
-
-
-def test_the_market_chart_compares_both_notes(thesis, inputs):
-    chart = render('en', thesis, inputs, TODAY)['chart_pricing']
-    assert chart.count('<svg') == 2 and 'Economists (Focus)' in chart and 'Selic today' in chart
-    assert 'Market, 4 Dec' in chart and 'Market, 4 Nov' in chart
-    assert '<title' in chart and '<figcaption' in chart and '\n\n' not in chart
-
-
-def test_missing_earlier_notes_do_not_break_the_page(thesis, inputs):
-    old = copy.deepcopy(thesis)
-    old.pop('previous_update')
-    old.pop('earlier_update')
-    page = ''.join(render('en', old, inputs, TODAY).values())
-    assert 'id="update"' in page and 'previous-note' not in page
-
-
-def test_pdf_states_the_plan_and_what_it_cost(thesis, inputs, tmp_path):
-    from pypdf import PdfReader
-    path = render_pdf(thesis, inputs, tmp_path / 'brief.pdf', 'en')
-    text = re.sub(r'\s+', ' ', ' '.join(page.extract_text() for page in PdfReader(path).pages))
-    assert 'Receive DI January 2028' in text
-    assert 'Did my rule trigger?' in text and 'What did waiting cost?' in text and 'Paper only' in text
-    assert '+R$65,000' in text and '13.76%' in text

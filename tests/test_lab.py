@@ -49,7 +49,8 @@ def test_every_scenario_renders_in_every_language_without_network(mode, lang, no
     app.radio[0].set_value(mode)
     rerun(app)
     assert not app.exception
-    assert TEXT[lang][f'{"rate" if mode == "rates" else mode if mode == "fx" else "producer"}_intro'] in app.caption[0].value
+    expected_intro = TEXT[lang]["rate_intro_fallback"] if mode == "rates" else TEXT[lang][f"{mode}_intro"]
+    assert expected_intro in app.caption[0].value
     assert no_network == []
     text = markup(app)
     for label in TEXT[lang][f'{"rate" if mode == "rates" else mode if mode == "fx" else "producer"}_metrics']:
@@ -60,17 +61,21 @@ def test_every_scenario_renders_in_every_language_without_network(mode, lang, no
 
 def test_rate_shock_and_maturity_update_results():
     app = AppTest.from_file("app.py").run()
-    price = 1_000_000 / (1 + .13904) ** 2  # the current note's 2-year ANBIMA zero rate (4 December)
+    price = 1_000_000 / (1 + .13363) ** 2  # the current note's 2-year ANBIMA zero rate (29 December, rounded to 3 decimals)
     assert f"{price:,.0f}" in markup(app)
     app.slider[0].set_value(-100)
     rerun(app)
     assert not app.exception
-    exact = 1_000_000 / (1 + .12904) ** 2 - price
+    exact = 1_000_000 / (1 + .12363) ** 2 - price
     assert f'{exact:,.0f}' in markup(app)
     app.select_slider[0].set_value(5.0)
     rerun(app)
     assert not app.exception
-    assert app.number_input[1].value != .126 * 100  # saved curve value follows tenor
+    assert app.number_input[1].value == pytest.approx(13.864)  # saved 29 December 5y ANBIMA rate
+    app.select_slider[0].set_value(10.0)
+    rerun(app)
+    assert not app.exception
+    assert app.number_input[1].value == pytest.approx(13.0)  # ANBIMA omits 10y fixed vertex; falls back to 13.0%
 
 
 def test_fx_shock_sign_is_correct():

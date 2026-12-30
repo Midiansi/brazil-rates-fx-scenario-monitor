@@ -336,16 +336,36 @@ def pricing_svg(market: list[tuple[float, float]], first: list[tuple[float, floa
         t, r = ends[key]
         parts.append(f'<circle cx="{frame.x(t):.1f}" cy="{frame.y(r):.1f}" r="4" class="c-{key}-end"/>')
     if not compact:
-        for key, css in (("market", "c-value"), ("first", "c-label"), ("focus", "c-value")):
-            t, r = ends[key]
-            parts.append(f'<text x="{frame.x(t) + 12:.1f}" y="{frame.y(r) + 4:.1f}" class="{css}" font-size="{font}">{escape(labels[key])}</text>')
-        parts.append(f'<text x="{width - frame.right + 12}" y="{py + 4:.1f}" class="c-label" font-size="{font}">{escape(labels["selic"])}</text>')
-    # The gap the note talks about, marked at end-2027.
+        right_labels = [
+            (frame.y(ends["market"][1]) + 4, frame.x(ends["market"][0]) + 12, "c-value", labels["market"]),
+            (frame.y(ends["first"][1]) + 4, frame.x(ends["first"][0]) + 12, "c-label", labels["first"]),
+            (frame.y(ends["focus"][1]) + 4, frame.x(ends["focus"][0]) + 12, "c-value", labels["focus"]),
+            (py + 4, width - frame.right + 12, "c-label", labels["selic"]),
+        ]
+        right_labels.sort(key=lambda item: item[0])
+        min_gap = font + 4
+        ys = [item[0] for item in right_labels]
+        for i in range(1, len(ys)):
+            if ys[i] - ys[i - 1] < min_gap:
+                mid = (ys[i] + ys[i - 1]) / 2
+                ys[i - 1] = mid - min_gap / 2
+                ys[i] = mid + min_gap / 2
+        for i in range(1, len(ys)):
+            if ys[i] - ys[i - 1] < min_gap:
+                ys[i] = ys[i - 1] + min_gap
+        for ly, lx, css, text in zip(ys, (i[1] for i in right_labels), (i[2] for i in right_labels), (i[3] for i in right_labels)):
+            parts.append(f'<text x="{lx:.1f}" y="{ly:.1f}" class="{css}" font-size="{font}">{escape(text)}</text>')
+    # The gap the note talks about, marked at the requested horizon.
     at, target = gap_at
-    market_at = next(r0 + (r1 - r0) * (at - t0) / (t1 - t0) for (t0, r0), (t1, r1) in zip(market, market[1:]) if t0 <= at <= t1)
-    focus_at = next(r0 + (r1 - r0) * (at - t0) / (t1 - t0) for (t0, r0), (t1, r1) in zip(focus, focus[1:]) if t0 <= at <= t1)
+    market_at = next(r0 + (r1 - r0) * (at - t0) / (t1 - t0) for (t0, r0), (t1, r1) in zip(market, market[1:]) if t0 <= at <= t1 and t1 > t0)
+    focus_at = next(r0 + (r1 - r0) * (at - t0) / (t1 - t0) for (t0, r0), (t1, r1) in zip(focus, focus[1:]) if t0 <= at <= t1 and t1 > t0)
     cx = frame.x(at)
-    parts.append(f'<line x1="{cx:.1f}" x2="{cx:.1f}" y1="{frame.y(market_at):.1f}" y2="{frame.y(focus_at):.1f}" class="c-gap"/>')
-    parts.append(f'<text x="{cx + 8:.1f}" y="{(frame.y(market_at) + py) / 2 + 5:.1f}" text-anchor="start" class="c-value" font-size="{font}">{escape(target)}</text>')
+    left_side = at > x_max * 0.65
+    tx = cx - 8 if left_side else cx + 8
+    anchor = "end" if left_side else "start"
+    top_y, bot_y = frame.y(market_at), frame.y(focus_at)
+    ty = (top_y + (bot_y - top_y) * 0.28 + 4) if left_side else ((top_y + bot_y) / 2 + 4)
+    parts.append(f'<line x1="{cx:.1f}" x2="{cx:.1f}" y1="{top_y:.1f}" y2="{bot_y:.1f}" class="c-gap"/>')
+    parts.append(f'<text x="{tx:.1f}" y="{ty:.1f}" text-anchor="{anchor}" class="c-value" font-size="{font}">{escape(target)}</text>')
     parts.append("</svg>")
     return "".join(parts)

@@ -1,0 +1,848 @@
+{
+  "schema_version": 1,
+  "id": "2026-12-30",
+  "as_of": "2026-12-30",
+  "data_as_of": "2026-12-29",
+  "status": "no_position",
+  "inputs_file": "research/thesis_snapshot_2026-12-30.json",
+  "previous_file": "research/fiscal_2026-12-05.json",
+  "earlier_file": "research/copom_2026-11-05.json",
+  "decision": {
+    "meeting": 283,
+    "date": "2026-12-09",
+    "minutes": "2026-12-15",
+    "rpm": "2026-12-17",
+    "selic": 13.75,
+    "cdi": 13.65,
+    "vote_for": 7,
+    "vote_against": 0,
+    "projections": {
+      "2026": 5.5,
+      "2027": 5.1,
+      "2028Q2": 3.6,
+      "2028Q4": 3.4,
+      "2029Q2": 3.2,
+      "previous_2026": 5.6,
+      "previous_2027": 4.7,
+      "previous_2028Q2": 3.5
+    },
+    "gdp_projections": {
+      "2026": 1.7,
+      "2027": 0.7,
+      "previous_2027": 1.4
+    },
+    "fx_assumption": 5.7,
+    "previous_fx_assumption": 5.2,
+    "target": 3.0,
+    "ceiling": 4.5,
+    "next_meeting": "2027-01-27",
+    "next_minutes": "2027-02-02"
+  },
+  "fed": {
+    "date": "2026-12-09",
+    "lower": 4.0,
+    "upper": 4.25,
+    "midpoint": 4.125,
+    "hike_bp": 25,
+    "vote_for": 12,
+    "vote_against": 0,
+    "sep_2027_median": 4.6,
+    "sep_2027_previous": 4.1,
+    "next_meeting": "2027-01-27"
+  },
+  "contracts": {
+    "jan28": {
+      "ticker": "DI1F28",
+      "maturity": "2028-01-03",
+      "business_days": 254,
+      "rate": 13.42,
+      "previous_settlement": 13.465,
+      "anbima_interpolated": 13.358662991032123,
+      "previous_note": 13.76,
+      "nov_note": 14.39,
+      "copom_settlement": 13.744,
+      "copom_close": 13.68,
+      "dec8_intraday_high": 13.93,
+      "fall_since_dec_bp": 33.999999999999986,
+      "fall_since_nov_bp": 97.00000000000006,
+      "dv01_per_contract": 7.827441779198125,
+      "contracts_for_1k": 128,
+      "payer_carry_3m_bp": 5.882705200916408,
+      "payer_roll_3m_bp": 3.942213683610638,
+      "payer_total_3m_bp": 9.824918884527046
+    },
+    "jan29": {
+      "ticker": "DI1F29",
+      "maturity": "2029-01-02",
+      "business_days": 502,
+      "rate": 13.29,
+      "previous_settlement": 13.341,
+      "anbima_interpolated": 13.362584063464977,
+      "previous_settlement_dec4": 13.843,
+      "copom_settlement": 13.852,
+      "fall_since_dec4_bp": 55.30000000000008,
+      "dv01_per_contract": 13.71382298975368,
+      "contracts_for_1k": 73,
+      "receiver_carry_3m_bp": -4.655543148223474,
+      "receiver_roll_3m_bp": 0.05199733215075239,
+      "receiver_total_3m_bp": -4.603545816072722
+    },
+    "jan31": {
+      "rate": 13.55,
+      "previous_settlement": 13.56
+    },
+    "jan35": {
+      "rate": 13.76,
+      "previous_settlement": 13.787,
+      "previous_note": 14.465,
+      "copom_close": 14.345,
+      "fall_since_dec_bp": 70.5,
+      "payer_carry_3m_bp": -0.3463759090438106
+    },
+    "jan37": {
+      "rate": 13.725
+    },
+    "spread_29_28_bp": -13.000000000000078,
+    "spread_29_28_dec4_bp": 7.79999999999994,
+    "spread_29_28_change_bp": -20.80000000000002,
+    "spread_35_28_bp": 33.999999999999986,
+    "spread_35_28_dec4_bp": 70.5
+  },
+  "priced": {
+    "straight_line_jan28": 13.149582856061425,
+    "step_focus_jan28": 13.419208403254789,
+    "straight_line_bias_jan28_bp": 26.962554719336396,
+    "gap_2027_straight_line_pp": 0.27041714393857497,
+    "gap_2027_step_pp": 0.0007915967452110095,
+    "gap_2027_prev_step_pp": 0.31129445510891784,
+    "straight_line_jan29": 12.459525815614313,
+    "step_focus_jan29": 12.6961225299143,
+    "straight_line_bias_jan29_bp": 23.659671429998674,
+    "gap_2029_step_pp": 0.5938774700856992,
+    "forward_2028_market": 13.157009291985089,
+    "forward_2028_market_selic_eq": 13.257009291985089,
+    "forward_2028_anbima": 13.366600141145014,
+    "focus_2028_step": 11.960320959367765,
+    "focus_2028_step_selic_eq": 12.060320959367765,
+    "gap_2028_fwd_pp": 1.1966883326173239,
+    "calendar_2028_shift_7d_bp": 3.534705589902565,
+    "market_end_2028": 13.721468676318734,
+    "gap_end_2028_pp": 2.721468676318734,
+    "forwards": [
+      {
+        "from_du": 21,
+        "to_du": 42,
+        "forward_cdi": 13.660744670848835,
+        "selic_equivalent": 13.760744670848835
+      },
+      {
+        "from_du": 42,
+        "to_du": 63,
+        "forward_cdi": 13.541007012954353,
+        "selic_equivalent": 13.641007012954352
+      },
+      {
+        "from_du": 63,
+        "to_du": 126,
+        "forward_cdi": 13.367898736938976,
+        "selic_equivalent": 13.467898736938976
+      },
+      {
+        "from_du": 126,
+        "to_du": 252,
+        "forward_cdi": 13.199423826705914,
+        "selic_equivalent": 13.299423826705913
+      },
+      {
+        "from_du": 252,
+        "to_du": 504,
+        "forward_cdi": 13.366600141145014,
+        "selic_equivalent": 13.466600141145014
+      },
+      {
+        "from_du": 504,
+        "to_du": 756,
+        "forward_cdi": 13.869453523844278,
+        "selic_equivalent": 13.969453523844278
+      },
+      {
+        "from_du": 756,
+        "to_du": 1008,
+        "forward_cdi": 14.272306802945245,
+        "selic_equivalent": 14.372306802945245
+      },
+      {
+        "from_du": 1008,
+        "to_du": 1260,
+        "forward_cdi": 14.45551569075243,
+        "selic_equivalent": 14.55551569075243
+      }
+    ],
+    "forwards_compare": [
+      {
+        "from_du": 21,
+        "to_du": 42,
+        "forward_cdi": 13.665306458083283,
+        "selic_equivalent": 13.765306458083282
+      },
+      {
+        "from_du": 42,
+        "to_du": 63,
+        "forward_cdi": 13.628811858630607,
+        "selic_equivalent": 13.728811858630607
+      },
+      {
+        "from_du": 63,
+        "to_du": 126,
+        "forward_cdi": 13.60500963841329,
+        "selic_equivalent": 13.705009638413289
+      },
+      {
+        "from_du": 126,
+        "to_du": 252,
+        "forward_cdi": 13.698708079068545,
+        "selic_equivalent": 13.798708079068545
+      },
+      {
+        "from_du": 252,
+        "to_du": 504,
+        "forward_cdi": 14.140088327098832,
+        "selic_equivalent": 14.240088327098832
+      },
+      {
+        "from_du": 504,
+        "to_du": 756,
+        "forward_cdi": 14.71893582078392,
+        "selic_equivalent": 14.818935820783919
+      },
+      {
+        "from_du": 756,
+        "to_du": 1008,
+        "forward_cdi": 15.066800295961368,
+        "selic_equivalent": 15.166800295961368
+      },
+      {
+        "from_du": 1008,
+        "to_du": 1260,
+        "forward_cdi": 15.188982468239832,
+        "selic_equivalent": 15.288982468239832
+      },
+      {
+        "from_du": 1260,
+        "to_du": 2520,
+        "forward_cdi": 14.820553487227151,
+        "selic_equivalent": 14.920553487227151
+      }
+    ],
+    "survey_path": [
+      [
+        "2026-12-29",
+        13.75
+      ],
+      [
+        "2027-01-27",
+        13.75
+      ],
+      [
+        "2027-01-28",
+        13.75
+      ],
+      [
+        "2027-03-17",
+        13.75
+      ],
+      [
+        "2027-03-18",
+        13.75
+      ],
+      [
+        "2027-04-28",
+        13.75
+      ],
+      [
+        "2027-04-29",
+        13.75
+      ],
+      [
+        "2027-06-16",
+        13.75
+      ],
+      [
+        "2027-06-17",
+        13.75
+      ],
+      [
+        "2027-08-04",
+        13.75
+      ],
+      [
+        "2027-08-05",
+        13.5
+      ],
+      [
+        "2027-09-22",
+        13.5
+      ],
+      [
+        "2027-09-23",
+        13.25
+      ],
+      [
+        "2027-10-27",
+        13.25
+      ],
+      [
+        "2027-10-28",
+        13.0
+      ],
+      [
+        "2027-12-08",
+        13.0
+      ],
+      [
+        "2027-12-09",
+        12.75
+      ],
+      [
+        "2028-01-26",
+        12.75
+      ],
+      [
+        "2028-01-27",
+        12.75
+      ],
+      [
+        "2028-03-15",
+        12.75
+      ],
+      [
+        "2028-03-16",
+        12.5
+      ],
+      [
+        "2028-05-03",
+        12.5
+      ],
+      [
+        "2028-05-04",
+        12.25
+      ],
+      [
+        "2028-06-21",
+        12.25
+      ],
+      [
+        "2028-06-22",
+        12.0
+      ],
+      [
+        "2028-08-02",
+        12.0
+      ],
+      [
+        "2028-08-03",
+        11.75
+      ],
+      [
+        "2028-09-20",
+        11.75
+      ],
+      [
+        "2028-09-21",
+        11.5
+      ],
+      [
+        "2028-11-01",
+        11.5
+      ],
+      [
+        "2028-11-02",
+        11.5
+      ],
+      [
+        "2028-12-13",
+        11.5
+      ],
+      [
+        "2028-12-14",
+        11.0
+      ],
+      [
+        "2028-12-31",
+        11.0
+      ]
+    ]
+  },
+  "curve": {
+    "date": "2026-12-29",
+    "compare_date": "2026-12-04",
+    "fixed": {
+      "21": 13.8033,
+      "42": 13.732,
+      "63": 13.6683,
+      "126": 13.518,
+      "252": 13.3586,
+      "504": 13.3626,
+      "756": 13.5313,
+      "1008": 13.7161,
+      "1260": 13.8636
+    },
+    "ettj_pref_2394": 13.9899,
+    "one_year": 13.3586,
+    "one_year_previous": 13.6684,
+    "one_year_change_bp": -30.980000000000096,
+    "two_year": 13.3626,
+    "two_year_previous": 13.904,
+    "two_year_change_bp": -54.139999999999944,
+    "five_year": 13.8636,
+    "five_year_previous": 14.5552,
+    "five_year_change_bp": -69.15999999999994,
+    "real_2y": 6.7958,
+    "real_2y_previous": 7.177,
+    "breakeven_2y": 6.1489,
+    "breakeven_2y_previous": 6.2765,
+    "real_share_2y": 74.9213836477987,
+    "real_5y": 7.3425,
+    "real_5y_previous": 7.5436,
+    "breakeven_5y": 6.075,
+    "breakeven_5y_previous": 6.5197,
+    "real_10y": 7.4003,
+    "real_10y_previous": 7.4108,
+    "real_10y_change_bp": -1.0500000000000398,
+    "first_round_breakeven_share": 61.3343587771582
+  },
+  "focus": {
+    "date": "2026-12-24",
+    "previous_date": "2026-11-27",
+    "selic": {
+      "2026": 13.75,
+      "2027": 12.75,
+      "2028": 11.0,
+      "2029": 10.5
+    },
+    "ipca": {
+      "2026": 5.2133,
+      "2027": 5.3818,
+      "2028": 4.0952,
+      "2029": 4.0
+    },
+    "fx": {
+      "2026": 5.675,
+      "2027": 5.55,
+      "2028": 5.6,
+      "2029": 5.61
+    },
+    "gdp": {
+      "2026": 1.6725,
+      "2027": 0.6,
+      "2028": 1.6,
+      "2029": 1.935,
+      "2030": 2.0
+    },
+    "primary_gdp": {
+      "2026": -0.5,
+      "2027": -0.2,
+      "2028": -0.125,
+      "2029": 0.0451,
+      "2030": 0.2
+    },
+    "nominal_gdp": {
+      "2026": -9.15,
+      "2027": -8.7,
+      "2028": -8.09,
+      "2029": -7.5406,
+      "2030": -7.4
+    },
+    "dbgg_gdp": {
+      "2026": 83.7001,
+      "2027": 88.0541,
+      "2028": 91.896,
+      "2029": 94.2,
+      "2030": 97.1
+    },
+    "previous_selic": {
+      "2026": 13.75,
+      "2027": 13.0,
+      "2028": 11.25,
+      "2029": 10.75
+    },
+    "previous_ipca": {
+      "2026": 5.1715,
+      "2027": 5.1885,
+      "2028": 4.0,
+      "2029": 4.0
+    },
+    "previous_gdp_2027": 0.8988,
+    "selic_by_meeting_2027": {
+      "R1/2027": 13.75,
+      "R2/2027": 13.75,
+      "R3/2027": 13.75,
+      "R4/2027": 13.75,
+      "R5/2027": 13.5,
+      "R6/2027": 13.25,
+      "R7/2027": 13.0,
+      "R8/2027": 12.75
+    },
+    "selic_by_meeting_2028": {
+      "R1/2028": 12.75,
+      "R2/2028": 12.5,
+      "R3/2028": 12.25,
+      "R4/2028": 12.0,
+      "R5/2028": 11.75,
+      "R6/2028": 11.5,
+      "R7/2028": 11.5,
+      "R8/2028": 11.0
+    }
+  },
+  "audit": {
+    "nov_plan_expired": "2026-12-09",
+    "nov_plan_floor": 14.0,
+    "nov_plan_entered": false,
+    "dec_reentry_floor": 14.0,
+    "dec_reentry_triggered": false,
+    "max_intraday_jan28_dec5_to_29": 13.93,
+    "copom_settlement_jan28": 13.744,
+    "missed_nov_to_expiry_bp": 64.60000000000008,
+    "missed_nov_to_expiry_brl": 66761.756492808,
+    "missed_nov_to_cutoff_bp": 97.00000000000006,
+    "missed_nov_to_cutoff_brl": 96972.92741143046,
+    "missed_dec_to_cutoff_bp": 33.999999999999986,
+    "missed_dec_to_cutoff_brl": 31404.465057774913,
+    "contracts": 116
+  },
+  "fiscal": {
+    "ec_number": "EC 143/2026",
+    "pec_number": "PEC 26/2026",
+    "ec_promulgated": "2026-12-11",
+    "spending_cap_triggered_pct": 1.8,
+    "spending_cap_normal_pct": 2.5,
+    "revenue_law": "Lei 15.588/2026",
+    "pl_number": "PL 6.155/2026",
+    "revenue_law_filed": "2026-12-07",
+    "revenue_law_signed": "2026-12-15",
+    "loa_approved": "2026-12-17",
+    "ldo_target_2027_bn": 73.22,
+    "ldo_target_2027_pct_gdp": 0.5,
+    "ldo_floor_2027_bn": 36.61,
+    "loa_headline_surplus_bn": 108.5,
+    "loa_exclusions_bn": 64.7,
+    "loa_effective_surplus_bn": 43.8,
+    "loa_effective_surplus_pct_gdp": 0.3,
+    "loa_gdp_assumed_tn": 14.8,
+    "dbgg_nov_gdp": 83.61,
+    "dlsp_nov_gdp": 69.64,
+    "nominal_deficit_12m_gdp": 9.41,
+    "primary_deficit_12m_gdp": 0.38,
+    "treasury_peak_dbgg": 92.1,
+    "treasury_peak_year": 2031,
+    "p_star_2027_gdp": 5.603781560636183,
+    "p_star_lr_gdp": 4.426657676470588,
+    "p_star_optimistic_gdp": 2.8689705882352943
+  },
+  "macro": {
+    "dbgg_gdp_nov": 83.61,
+    "dlsp_gdp_nov": 69.64,
+    "nominal_deficit_12m_gdp": 9.41,
+    "primary_deficit_12m_gdp": 0.38,
+    "interest_bill_12m_gdp": 9.0,
+    "treasury_rpf_peak_dbgg": 92.1,
+    "treasury_rpf_peak_year": 2031,
+    "treasury_rpf_date": "2026-12-28",
+    "ipca_nov_mom": 0.36,
+    "ipca_nov_12m": 4.82,
+    "ipca15_dec_mom": 0.67,
+    "ipca15_dec_12m": 5.08,
+    "ipca15_date": "2026-12-23",
+    "gdp_q3_qoq": -0.4,
+    "unemployment_nov": 5.0,
+    "unemployment_date": "2026-12-29",
+    "caged_nov_net": -12751,
+    "caged_date": "2026-12-30",
+    "free_credit_delinquency_nov": 6.8,
+    "free_credit_avg_rate_nov": 50.4,
+    "current_account_12m_usd_bn": -61.8,
+    "current_account_12m_gdp": -2.37,
+    "fdi_12m_usd_bn": 91.3,
+    "fdi_12m_gdp": 3.51,
+    "reserves_nov_usd_bn": 359.8,
+    "external_date": "2026-12-18",
+    "ipca15_dec_underlying_services": 5.59
+  },
+  "team": {
+    "minister": "Luiz Carlos Trabuco",
+    "team_announced": "2026-12-23",
+    "inauguration": "2027-01-05",
+    "treasury": "Felipe Salto",
+    "spe": "Samuel Pessôa",
+    "sre": "Laura Carvalho",
+    "executive": "George Santoro"
+  },
+  "scenarios": [
+    {
+      "key": "recession",
+      "end_2027": 11.25,
+      "end_2028": 9.75,
+      "fair_jan28": 12.507820643540235,
+      "fair_jan29": 11.387013686975322,
+      "pay_jan28_bp": -91.2179356459765,
+      "pay_jan28_pnl_brl": -103757.58252206258,
+      "rec_jan29_bp": 190.29863130246767,
+      "rec_jan29_pnl_brl": 242234.62690828822
+    },
+    {
+      "key": "focus",
+      "end_2027": 12.75,
+      "end_2028": 11.0,
+      "fair_jan28": 13.419208403254789,
+      "fair_jan29": 12.6961225299143,
+      "pay_jan28_bp": -0.07915967452110095,
+      "pay_jan28_pnl_brl": -90.04456209763885,
+      "rec_jan29_bp": 59.387747008569924,
+      "rec_jan29_pnl_brl": 76032.72393091852
+    },
+    {
+      "key": "hold",
+      "end_2027": 13.75,
+      "end_2028": 12.5,
+      "fair_jan28": 13.649999999999963,
+      "fair_jan29": 13.238473789347683,
+      "pay_jan28_bp": 22.999999999996312,
+      "pay_jan28_pnl_brl": 26162.83673034422,
+      "rec_jan29_bp": 5.1526210652316,
+      "rec_jan29_pnl_brl": 6612.484618077433
+    },
+    {
+      "key": "hike",
+      "end_2027": 14.25,
+      "end_2028": 13.5,
+      "fair_jan28": 14.015956784845883,
+      "fair_jan29": 13.88522553734366,
+      "pay_jan28_bp": 59.595678484588355,
+      "pay_jan28_pnl_brl": 67791.82267592289,
+      "rec_jan29_bp": -59.522553734366035,
+      "rec_jan29_pnl_brl": -76603.10334626299
+    }
+  ],
+  "triggers": {
+    "review_date": "2027-01-28",
+    "receive_jan29_floor": 14.0,
+    "receive_jan29_distance_bp": 71.00000000000009,
+    "receive_jan29_gap_step_pp": 1.3038774700857,
+    "receive_jan29_fwd28_at_hold": 14.359585072046821,
+    "receive_jan29_fwd28_gap_pp": 2.399264112679056,
+    "receive_jan29_carry_3m_bp": 4.543930777198918,
+    "pay_jan28_ceiling": 13.0,
+    "pay_jan28_distance_bp": 41.99999999999999,
+    "pay_jan28_gap_step_pp": -0.4192084032547889,
+    "pay_jan28_upside_hold_bp": 65.00000000000003,
+    "pay_jan28_carry_3m_bp": 16.586513925216675,
+    "first_step_dv01_brl": 500.0,
+    "full_dv01_brl": 1000.0
+  },
+  "fx": {
+    "previous": 5.6931,
+    "copom_day": 5.685,
+    "high": 5.7865,
+    "high_date": "2026-12-15",
+    "low": 5.6565,
+    "low_date": "2026-12-23",
+    "latest": 5.6794,
+    "date": "2026-12-29",
+    "change_pct": -0.24064218088563072,
+    "policy_gap_pp": 9.625,
+    "monthly_carry_pct": 0.7394787171069561,
+    "annual_breakeven_pct": 9.243697478991585,
+    "annual_breakeven_fx": 6.204386554621848,
+    "equity_outflow_dec_brl_bn": 18.6,
+    "ca_12m_usd_bn": -61.8,
+    "fdi_12m_usd_bn": 91.3,
+    "reserves_usd_bn": 359.8
+  },
+  "oil": {
+    "date": "2026-12-22",
+    "previous_date": "2026-12-01",
+    "previous": 98.28,
+    "latest": 93.05,
+    "change_pct": -5.321530321530322,
+    "brl_barrel_previous": 547.252524,
+    "brl_barrel": 526.9607599999999,
+    "brl_barrel_change_pct": -3.7079342917749725,
+    "brl_barrel_before_vote": 646.2984200000001,
+    "trade_surplus_usd_bn": 78.5,
+    "crude_oil_surplus_usd_bn": 52.7,
+    "oil_deriv_surplus_usd_bn": 43.1,
+    "other_goods_surplus_usd_bn": 35.3,
+    "iron_ore_nov": 93.4238095238,
+    "iron_ore_chg_pct": -0.9434763350333664,
+    "soybeans_nov": 445.1714794769,
+    "soybeans_chg_pct": -2.977158341013042,
+    "sugar_nov": 18.189047619,
+    "sugar_chg_pct": -10.038207859823366
+  },
+  "us_rates": {
+    "date": "2026-12-29",
+    "us2y_previous": 4.86,
+    "us2y": 4.85,
+    "us2y_change_bp": -1.0000000000000675,
+    "us10y_previous": 5.08,
+    "us10y": 5.07
+  },
+  "sources": [
+    {
+      "key": "copom_0",
+      "label": "BCB · Copom 283rd meeting minutes",
+      "date": "2026-12-15",
+      "url": "https://www.bcb.gov.br/content/copom/atascopom/Copom283-not20261209283.pdf"
+    },
+    {
+      "key": "copom_1",
+      "label": "BCB · 2027 Copom meeting calendar (Comunicado 45.452)",
+      "date": "2026-06-23",
+      "url": "https://www.bcb.gov.br/detalhenoticia/21173/nota"
+    },
+    {
+      "key": "fed",
+      "label": "Federal Reserve · FOMC statement and SEP",
+      "date": "2026-12-09",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm"
+    },
+    {
+      "key": "ptax",
+      "label": "BCB · PTAX",
+      "date": "2026-12-29",
+      "url": "https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/"
+    },
+    {
+      "key": "anbima",
+      "label": "ANBIMA · Term structure, 21 to 29 December",
+      "date": "2026-12-29",
+      "url": "https://www.anbima.com.br/informacoes/est-termo/CZ.asp"
+    },
+    {
+      "key": "focus",
+      "label": "BCB · Focus (annual and meeting-by-meeting Selic)",
+      "date": "2026-12-24",
+      "url": "https://olinda.bcb.gov.br/olinda/servico/Expectativas/versao/v1/odata/"
+    },
+    {
+      "key": "treasury",
+      "label": "U.S. Treasury · Par yields",
+      "date": "2026-12-29",
+      "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve"
+    },
+    {
+      "key": "brent",
+      "label": "EIA · Brent spot, via FRED",
+      "date": "2026-12-22",
+      "url": "https://fred.stlouisfed.org/series/DCOILBRENTEU"
+    },
+    {
+      "key": "macro_0",
+      "label": "BCB · External sector statistics (November 2026)",
+      "date": "2026-12-18",
+      "url": "https://www.bcb.gov.br/estatisticas/estatisticassetorexterno"
+    },
+    {
+      "key": "macro_1",
+      "label": "SPE / Fazenda · Informativo IPCA-15 December 2026 (5.08% 12m; underlying services 5.59%)",
+      "date": "2026-12-23",
+      "url": "https://www.gov.br/fazenda/pt-br/central-de-conteudo/publicacoes/conjuntura-economica/inflacao/2026/informativo-ipca-15-dez2026.html"
+    },
+    {
+      "key": "macro_2",
+      "label": "Agência Brasil · Novo Caged November 2026 (-12,751 jobs)",
+      "date": "2026-12-30",
+      "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/brasil-perde-127-mil-empregos-formais-em-novembro"
+    },
+    {
+      "key": "macro_3",
+      "label": "Folha de S.Paulo · Tesouro Nacional 9th Fiscal Projections Report (92.1% DBGG in 2031)",
+      "date": "2026-12-28",
+      "url": "https://www1.folha.uol.com.br/mercado/2026/12/divida-bruta-do-brasil-subira-em-todo-lula-4-e-atingira-921-do-pib-em-2031-mesmo-com-medidas-preve-tesouro.shtml"
+    },
+    {
+      "key": "di_futures",
+      "label": "Exame · Juros futuros 8 December (7 Dec settlements and 8 Dec closes)",
+      "date": "2026-12-08",
+      "url": "https://exame.com/invest/mercados/ibovespa-hoje-08-12-2026/"
+    },
+    {
+      "key": "di_futures",
+      "label": "CNN Brasil · Juros futuros 8 December morning peak (DI Jan 2028 13.930%)",
+      "date": "2026-12-08",
+      "url": "https://www.cnnbrasil.com.br/economia/money/mercado/taxas-de-juros-avancam-com-dolar-em-meio-a-preocupacao-fiscal/"
+    },
+    {
+      "key": "di_futures",
+      "label": "DGABC (Estadão Conteúdo) · Juros futuros 10 December (9 December B3 settlements)",
+      "date": "2026-12-10",
+      "url": "https://www.dgabc.com.br/Noticia/4373485/taxas-de-juros-tem-vies-de-baixa-apos-copom-dado-de-servicos-e-com-fiscal-no-radar"
+    },
+    {
+      "key": "di_futures",
+      "label": "Investing.com (Broadcast) · Copom, Fed and 9 December DI closes",
+      "date": "2026-12-10",
+      "url": "https://br.investing.com/news/stock-market-news/ibovespa-e-dolar-hoje-mercado-digere-copom-fed-e-impasses-no-ajuste-fiscal-2150675"
+    },
+    {
+      "key": "di_futures",
+      "label": "InfoMoney / Brapi · Juros futuros 29 December (28 Dec settlements and 29 Dec closes)",
+      "date": "2026-12-29",
+      "url": "https://brapi.dev/news/di-recua-com-falas-do-tesouro-sobre-divida-publica-2029-cai-a-a378c710"
+    },
+    {
+      "key": "fiscal",
+      "label": "Agência Senado · Emenda Constitucional 143 (PEC 26/2026) promulgada",
+      "date": "2026-12-11",
+      "url": "https://www12.senado.leg.br/noticias/materias/2026/12/11/congresso-promulga-emenda-do-ajuste-que-pode-poupar-r-1-trilhao-em-10-anos"
+    },
+    {
+      "key": "fiscal",
+      "label": "Agência Senado · Lei 15.588 (PL 6.155/2026) sancionada sem vetos",
+      "date": "2026-12-16",
+      "url": "https://www12.senado.leg.br/noticias/materias/2026/12/16/sancionada-taxacao-de-big-techs-e-de-investimentos-hoje-isentos"
+    },
+    {
+      "key": "fiscal",
+      "label": "Agência Senado · Congresso Nacional aprova Orçamento 2027 (LOA and LDO)",
+      "date": "2026-12-17",
+      "url": "https://www12.senado.leg.br/noticias/materias/2026/12/17/congresso-nacional-aprova-orcamento-2027"
+    },
+    {
+      "key": "fiscal",
+      "label": "JOTA · Congresso aprova Orçamento de 2027 com superávit efetivo de R$ 43,8 bilhões",
+      "date": "2026-12-18",
+      "url": "https://www.jota.info/executivo/congresso-aprova-orcamento-de-2027-com-superavit-efetivo-de-r-438-bilhoes"
+    },
+    {
+      "key": "fiscal",
+      "label": "Congresso em Foco · O recado do Focus para 2027 (LOA exclusions and Focus nominal balance)",
+      "date": "2026-12-23",
+      "url": "https://www.congressoemfoco.com.br/artigo/132737/o-recado-do-focus-para-2027"
+    },
+    {
+      "key": "team",
+      "label": "InfoMoney · Trabuco confirma Felipe Salto, Samuel Pessôa e Laura Carvalho (23 December 2026)",
+      "date": "2026-12-23",
+      "url": "https://www.infomoney.com.br/politica/trabuco-confirma-felipe-salto-samuel-pessoa-e-laura-carvalho-na-equipe-da-fazenda/"
+    },
+    {
+      "key": "flows_and_trade",
+      "label": "Genial Analisa · Macro Strategy 30 December (R8.6 bn B3 foreign outflow; DBGG 83.6%)",
+      "date": "2026-12-30",
+      "url": "https://analisa.genialinvestimentos.com.br/noticias/mercado-financeiro/Primario-melhora-mas-juros-mantem-a-divida-em-alta--30122026-MACRO-STRATEGY"
+    },
+    {
+      "key": "flows_and_trade",
+      "label": "InfoMoney / FGV Icomex · Trade surplus US8.5 bn Jan-Nov; oil & derivatives US3.1 bn",
+      "date": "2026-12-16",
+      "url": "https://www.infomoney.com.br/mercados/saldo-comercial-do-brasil-soma-rs-785-bi-ate-novembro-petroleo-e-destaque-diz-fgv/"
+    },
+    {
+      "key": "flows_and_trade",
+      "label": "Agência Brasil / MDIC · November trade balance (Jan-Nov surplus US8.47 bn)",
+      "date": "2026-12-04",
+      "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/balanca-comercial-tem-segundo-maior-superavit-para-meses-de-novembro"
+    }
+  ]
+}
