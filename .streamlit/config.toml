@@ -10,22 +10,54 @@ enableStaticServing = true
 gatherUsageStats = false
 
 [theme]
-base = "dark"
-primaryColor = "#E8981F"
-backgroundColor = "#0D0F12"
-secondaryBackgroundColor = "#1B1F26"
-textColor = "#EEF0F3"
-borderColor = "#2C323B"
-baseRadius = "8px"
-font = "Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
-codeFont = "'Geist Mono', ui-monospace, monospace"
+base = "light"
+primaryColor = "#1C4A6E"
+backgroundColor = "#F8F6F1"
+secondaryBackgroundColor = "#F1EEE7"
+textColor = "#141C24"
+borderColor = "#D0C9BC"
+baseRadius = "2px"
+font = "'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+codeFont = "'IBM Plex Mono', ui-monospace, monospace"
 
 [[theme.fontFaces]]
-family = "Geist"
-url = "app/static/fonts/Geist-Variable.woff2"
-weight = "100 900"
+family = "Source Serif 4"
+url = "app/static/fonts/SourceSerif4-Variable.woff2"
+weight = "400 700"
+style = "normal"
 
 [[theme.fontFaces]]
-family = "Geist Mono"
-url = "app/static/fonts/GeistMono-Variable.woff2"
-weight = "100 900"
+family = "Source Serif 4"
+url = "app/static/fonts/SourceSerif4-Italic.woff2"
+weight = "400 700"
+style = "italic"
+
+[[theme.fontFaces]]
+family = "IBM Plex Sans"
+url = "app/static/fonts/IBMPlexSans-Regular.woff2"
+weight = 400
+style = "normal"
+
+[[theme.fontFaces]]
+family = "IBM Plex Sans"
+url = "app/static/fonts/IBMPlexSans-Medium.woff2"
+weight = 500
+style = "normal"
+
+[[theme.fontFaces]]
+family = "IBM Plex Sans"
+url = "app/static/fonts/IBMPlexSans-SemiBold.woff2"
+weight = 600
+style = "normal"
+
+[[theme.fontFaces]]
+family = "IBM Plex Mono"
+url = "app/static/fonts/IBMPlexMono-Regular.woff2"
+weight = 400
+style = "normal"
+
+[[theme.fontFaces]]
+family = "IBM Plex Mono"
+url = "app/static/fonts/IBMPlexMono-Medium.woff2"
+weight = 500
+style = "normal"
